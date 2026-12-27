@@ -1,849 +1,989 @@
-<!DCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <title>Yifan Zhang | PhD Student at NUS</title>
-    
-    <!-- Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-SEKGEKG88D"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag() { dataLayer.push(arguments); }
-        gtag('js', new Date());
-        gtag('config', 'G-SEKGEKG88D');
-    </script>
-    
-    <!-- Particles.js -->
-    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
-    
-    <style>
-        /* Font Faces */
-        @font-face {
-            font-family: 'A Love of Thunder';
-            src: url('./public/font/A Love of Thunder.ttf') format('truetype');
-        }
-        @font-face {
-            font-family: 'ColaKind';
-            src: url('./public/font/ColaKind.ttf') format('truetype');
-        }
-        @font-face {
-            font-family: 'Stanberry';
-            src: url('./public/font/Stanberry.ttf') format('truetype');
-        }
-        
-        /* CSS Variables */
-        :root {
-            --primary-color: #8e72bc;
-            --secondary-color: #846aae;
-            --text-primary: #1a1a1a;
-            --text-secondary: #4a5568;
-            --bg-primary: #ffffff;
-            --bg-secondary: #f7fafc;
-            --border-color: #e2e8f0;
-            --shadow: 0 4px 6px rgba(0, 0, 0, 0.07);
-            --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.1);
-            --transition: all 0.3s ease;
-        }
-        
-        /* Reset & Base Styles */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        html {
-            scroll-behavior: smooth;
-        }
-        
-        body {
-            font-family: Didot, serif;
-            font-size: 1rem;
-            line-height: 1.7;
-            color: var(--text-primary);
-            background: var(--bg-secondary);
-            overflow-x: hidden;
-        }
-        
-        /* Particles Background */
-        #particles-js {
-            position: fixed;
-            width: 100%;
-            height: 100%;
-            top: 0;
-            left: 0;
-            z-index: 0;
-            background: #fdfdf3;
-        }
-        
-        /* Container */
-        .container {
-            position: relative;
-            z-index: 1;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 2rem;
-            min-height: 100vh;
-        }
-        
-        /* Header Section */
-        .header {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            border-radius: 20px;
-            padding: 3rem;
-            margin-bottom: 3rem;
-            box-shadow: var(--shadow-lg);
-            display: grid;
-            grid-template-columns: auto 1fr;
-            gap: 3rem;
-            align-items: center;
-            animation: fadeInUp 0.8s ease;
-        }
-        
-        @media (max-width: 768px) {
-            .header {
-                grid-template-columns: 1fr;
-                text-align: center;
-                padding: 2rem;
-            }
-        }
-        
-        .profile-image-wrapper {
-            width: 180px;
-            height: 180px;
-            border-radius: 50%;
-            border: 4px solid var(--primary-color);
-            box-shadow: var(--shadow-lg);
-            transition: var(--transition);
-            margin-left: 10px;
-            position: relative;
-            overflow: hidden;
-            background-image: url('imgs/bg_back.png');
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
-        }
-        
-        .profile-image-wrapper:hover {
-            transform: scale(1.05);
-            box-shadow: 0 15px 35px rgba(107, 54, 194, 0.3);
-        }
-        
-        .profile-image-wrapper:hover .profile-image {
-            opacity: 0;
-        }
-        
-        .profile-image {
-            width: 100%;
-            height: 100%;
-            border-radius: 50%;
-            object-fit: cover;
-            transition: var(--transition);
-            display: block;
-        }
-        
-        .profile-content h1 {
-            font-family: 'ColaKind', sans-serif;
-            font-size: 2rem;
-            color: var(--primary-color);
-            
-            font-weight: 400;
-        }
-        
-        .profile-content p {
-            color: var(--text-secondary);
-            font-size: 1rem;
-            margin-bottom: 1.5rem;
-            
-        }
-        
-        .profile-content a {
-            color: var(--primary-color);
-            text-decoration: none;
-            transition: var(--transition);
-            border-bottom: 2px solid transparent;
-        }
-        
-        .profile-content a:hover {
-            border-bottom-color: var(--primary-color);
-        }
-        
-        .social-links {
-            display: flex;
-            gap: 1rem;
-            flex-wrap: wrap;
-            margin-left: 12px;
-            margin-top: 20px;
-    
-        }
-        
-        .social-links a {
-            transition: var(--transition);
-            opacity: 0.9;
-        }
-        
-        .social-links a:hover {
-            opacity: 1;
-            transform: translateY(-2px);
-        }
-        
-        /* Section Styles */
-        .section {
-            background: rgba(255, 255, 255, 0.7);
-            backdrop-filter: blur(10px);
-            border-radius: 20px;
-            padding: 2.5rem;
-            margin-bottom: 2rem;
-            box-shadow: var(--shadow-lg);
-            animation: fadeInUp 0.8s ease;
-            animation-delay: 0.2s;
-            animation-fill-mode: both;
-        }
-        
-        .section h2 {
-            font-family: 'A Love of Thunder', sans-serif;
-            font-size: 1.5rem;
-            color: var(--primary-color);
-            margin-bottom: 1.5rem;
-            padding-bottom: 0.5rem;
-            border-bottom: 3px solid var(--primary-color);
-            display: inline-block;
-        }
-        
-        /* Publications List */
-        .publications-list {
-            list-style: none;
-        }
-        .news-list{
-            color: var(--text-secondary);
-            list-style: none;
-            padding: 1rem;
-            margin-bottom: 1.5rem;
-            /* background: var(--bg-secondary); */
-            border-radius: 12px;
-            border-left: 4px solid var(--primary-color);
-            border-left: 4px solid var(--primary-color);
-            border-bottom: 1px solid var(--border-color);
-            transition: var(--transition);
-        }
-        
-        .publication-item {
-            padding: 1.5rem;
-            margin-bottom: 1.5rem;
-            border-radius: 12px;
-            border-left: 4px solid var(--primary-color);
-            border-bottom: 1px solid var(--border-color);
-            transition: var(--transition);
-        }
-        
-        .publication-item:hover {
-            transform: translateX(5px);
-            box-shadow: var(--shadow);
-        }
-        
-        .publication-title {
-            font-weight: 500;
-            font-size: 1.1rem;
-            line-height: 1.6;
-            color: var(--text-primary);
-            margin-bottom: 0.5rem;
-        }
-        
-        .publication-venue {
-           
-            font-weight: 600;
-            color: var(--primary-color);
-            margin-bottom: 0.5rem;
-        }
-        
-        .publication-authors {
-            font-size: 0.9rem;
-            color: var(--text-secondary);
-            margin-bottom: 0.75rem;
-        }
-        
-        .publication-authors .highlight {
-            color: var(--primary-color);
-            font-weight: 500;
-        }
-        a{
-            color: var(--primary-color);
-        }
-        
-        .publication-links {
-            display: flex;
-            gap: 0.75rem;
-            flex-wrap: wrap;
-            margin-top: 0.75rem;
-        }
-        
-        .publication-links a {
-            transition: var(--transition);
-            opacity: 0.9;
-        }
-        
-        .publication-links a:hover {
-            opacity: 1;
-            transform: translateY(-2px);
-        }
-        
-        /* Teaching List */
-        .teaching-list {
-            list-style: none;
-        }
-        
-        .teaching-item {
-            padding: 1.25rem;
-            margin-bottom: 1rem;
-            border-radius: 12px;
-            border-left: 4px solid var(--secondary-color);
-            border-bottom: 1px solid var(--border-color);
-            transition: var(--transition);
-        }
-        
-        .teaching-item:hover {
-            transform: translateX(5px);
-            box-shadow: var(--shadow);
-        }
-        
-        .teaching-item .course-name {
-            font-weight: 500;
-            color: var(--text-primary);
-            margin-bottom: 0.25rem;
-        }
-        
-        .teaching-item .course-details {
-            font-size: 0.9rem;
-            color: var(--text-secondary);
-        }
-        .time{
-            color: var(--primary-color);
-            font-weight: 500;
-            margin-right: 0.5rem;
-        }
-        /* Footer */
-        .footer {
-            text-align: center;
-            padding: 2rem;
-            color: #ccbebe;
-            font-size: 0.875rem;
-            font-family: 'Stanberry', monospace;
-        }
-        
-        /* Animations */
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-        
-        /* Responsive Design */
-        @media (max-width: 768px) {
-            .container {
-                padding: 1rem;
-            }
-            
-            .profile-content h1 {
-                font-size: 2rem;
-            }
-            
-            .section {
-                padding: 1.5rem;
-            }
-            
-            .section h2 {
-                font-size: 1rem;
-            }
-            
-            .publication-item {
-                padding: 1rem;
-            }
-        }
-        .news-item{
-            line-height: 34px;
-        }
-        
-        /* Smooth scrollbar */
-        ::-webkit-scrollbar {
-            width: 10px;
-        }
-        .highlight_2{
-            font-weight: 700;
-            padding: 0 2px;
-            background-color: #dccdf6;
-        }
-        
-        ::-webkit-scrollbar-track {
-            background: var(--bg-secondary);
-        }
-        
-        ::-webkit-scrollbar-thumb {
-            background: var(--primary-color);
-            border-radius: 5px;
-        }
-        
-        ::-webkit-scrollbar-thumb:hover {
-            background: var(--secondary-color);
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="description" content="Yifan Zhang is a PhD student at the National University of Singapore researching explainable AI and human-computer interaction.">
+  <title>Yifan Zhang | PhD Student at NUS</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='29' fill='%23f7f3ea' stroke='%23272722' stroke-width='2'/%3E%3Ctext x='32' y='39' text-anchor='middle' font-family='Georgia,serif' font-size='22' font-style='italic' fill='%23765f91'%3EYZ%3C/text%3E%3C/svg%3E">
+  <script>document.documentElement.classList.add('js');</script>
+
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-SEKGEKG88D"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-SEKGEKG88D');
+  </script>
+
+  <style>
+    @font-face {
+      font-family: "Futura Handwritten";
+      src: url("./public/font/FuturaHandwritten.ttf") format("truetype");
+      font-display: swap;
+    }
+
+    :root {
+      --ink: #272722;
+      --muted: #696960;
+      --paper: #f7f3ea;
+      --paper-deep: #eee8dc;
+      --surface: rgba(255, 253, 248, 0.82);
+      --line: rgba(39, 39, 34, 0.18);
+      --plum: #765f91;
+      --plum-soft: #e8def1;
+      --sage: #cdd9c6;
+      --rose: #efc8ce;
+      --yellow: #f0d792;
+      --sans: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --serif: Didot, "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+      --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 7rem;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 7% 14%, rgba(205, 217, 198, 0.5), transparent 24rem),
+        radial-gradient(circle at 93% 35%, rgba(232, 222, 241, 0.55), transparent 26rem),
+        var(--paper);
+      font-family: var(--sans);
+      font-size: 1rem;
+      line-height: 1.72;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      content: "";
+      opacity: 0.16;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.28'/%3E%3C/svg%3E");
+    }
+
+    a {
+      color: inherit;
+      text-decoration-color: rgba(118, 95, 145, 0.45);
+      text-decoration-thickness: 0.08em;
+      text-underline-offset: 0.18em;
+      transition: color 180ms ease, text-decoration-color 180ms ease;
+    }
+
+    a:hover,
+    a:focus-visible {
+      color: var(--plum);
+      text-decoration-color: var(--plum);
+    }
+
+    a:focus-visible {
+      outline: 2px solid var(--plum);
+      outline-offset: 4px;
+      border-radius: 3px;
+    }
+
+    img { max-width: 100%; }
+    h1, h2, h3, p { margin-top: 0; }
+
+    .icon-sprite {
+      position: absolute;
+      width: 0;
+      height: 0;
+      overflow: hidden;
+    }
+
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid var(--line);
+      background: rgba(247, 243, 234, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .nav-inner {
+      width: min(1180px, calc(100% - 3rem));
+      min-height: 76px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.7rem;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      border: 1px solid var(--ink);
+      border-radius: 50%;
+      font-family: var(--serif);
+      font-size: 0.95rem;
+      font-style: italic;
+    }
+
+    .brand-name {
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: clamp(1rem, 3vw, 2.4rem);
+      font-size: 0.78rem;
+      font-weight: 650;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .nav-links a {
+      position: relative;
+      text-decoration: none;
+    }
+
+    .nav-links a::after {
+      position: absolute;
+      right: 0;
+      bottom: -0.35rem;
+      left: 0;
+      height: 2px;
+      content: "";
+      background: var(--rose);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 220ms var(--ease);
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a:focus-visible::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 3rem));
+      margin: 0 auto;
+    }
+
+    .hero {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(220px, 0.62fr) minmax(0, 1.9fr);
+      gap: clamp(2.5rem, 6vw, 5rem);
+      align-items: start;
+      padding: clamp(3rem, 5vw, 4.5rem) 0 clamp(2.5rem, 4vw, 3.5rem);
+    }
+
+    .portrait-column {
+      position: sticky;
+      top: 7rem;
+    }
+
+    .profile-image-wrapper {
+      position: relative;
+      width: min(100%, 250px);
+      aspect-ratio: 4 / 5;
+      padding: 0.55rem;
+      border: 1px solid var(--ink);
+      border-radius: 22px;
+      background: var(--surface);
+      overflow: hidden;
+    }
+
+    .profile-image {
+      width: 100%;
+      height: 100%;
+      display: block;
+      border-radius: 16px;
+      object-fit: cover;
+      object-position: center top;
+      filter: saturate(0.86) contrast(1.02);
+      transition: transform 500ms var(--ease), filter 500ms var(--ease);
+    }
+
+    .profile-image-wrapper:hover .profile-image {
+      transform: scale(1.025);
+      filter: saturate(1) contrast(1.02);
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      width: min(100%, 250px);
+      margin-top: 1.25rem;
+    }
+
+    .social-links a {
+      width: 56px;
+      height: 56px;
+      display: grid;
+      place-items: center;
+      padding: 0.45rem;
+      border-radius: 50%;
+      text-decoration: none;
+      transition: transform 180ms var(--ease), background 180ms ease;
+    }
+
+    .social-links a:hover {
+      background: var(--plum-soft);
+      transform: translateY(-3px);
+    }
+
+    .social-links img {
+      width: 36px !important;
+      height: 36px !important;
+      object-fit: contain;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin: 0 0 1.25rem;
+      color: var(--plum);
+      font-size: 1rem;
+      font-weight: 750;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      width: 2.2rem;
+      height: 1px;
+      content: "";
+      background: currentColor;
+    }
+
+    .hero h1 {
+      max-width: 760px;
+      margin-bottom: 2.4rem;
+      font-family: cursive;
+      font-size: clamp(2.9rem, 5.2vw, 5rem);
+      font-weight: 600;
+      letter-spacing: -0.055em;
+      line-height: 0.8;
+    }
+
+    .hero h1 span {
+      position: relative;
+      display: inline-block;
+      color: var(--plum);
+    }
+
+    .hero h1 span::after {
+      position: absolute;
+      right: 0;
+      bottom: -0.08em;
+      left: 0.05em;
+      z-index: -1;
+      height: 0.18em;
+      content: "";
+      border-radius: 999px;
+      background: var(--rose);
+      transform: rotate(-1.5deg);
+    }
+
+    .hero-note {
+      margin-bottom: 1.7rem;
+      color: var(--muted);
+      font-family: "Futura Handwritten", cursive;
+      font-size: clamp(1rem, 2vw, 1.25rem);
+    }
+
+    .profile-copy {
+      max-width: 800px;
+      font-family: var(--serif);
+      font-size: clamp(1.05rem, 1.7vw, 1.28rem);
+      line-height: 1.58;
+    }
+
+    .profile-copy p { margin-bottom: 1rem; }
+
+    .inline-logo {
+      width: 21px;
+      height: 21px;
+      margin: 0 0.12rem;
+      vertical-align: -0.2rem;
+      border-radius: 4px;
+      object-fit: contain;
+    }
+
+    .highlight_2 {
+      padding: 0 0.12em;
+      font-weight: 650;
+      background: linear-gradient(transparent 62%, var(--plum-soft) 62%);
+    }
+
+    .section {
+      position: relative;
+      padding: clamp(3.6rem, 7vw, 6rem) 0 clamp(2rem, 3.5vw, 2.75rem);
+      border-top: 1px solid var(--line);
+    }
+
+    .section-heading {
+      display: grid;
+      grid-template-columns: minmax(190px, 0.72fr) minmax(0, 1.75fr);
+      gap: clamp(2rem, 8vw, 7.5rem);
+      align-items: center;
+      margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
+    }
+
+    .section-heading h2 {
+      grid-column: 2;
+    }
+
+    .section h2 {
+      position: relative;
+      width: fit-content;
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(2.05rem, 4vw, 3.6rem);
+      font-weight: 400;
+      letter-spacing: -0.045em;
+      line-height: 0.98;
+    }
+
+    .section h2::after {
+      position: absolute;
+      right: -1.4rem;
+      bottom: 0.02em;
+      width: 0.33em;
+      height: 0.33em;
+      border-radius: 50%;
+      content: "";
+      background: var(--rose);
+    }
+
+    .news-list,
+    .publications-list,
+    .teaching-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .news-item {
+      display: grid;
+      grid-template-columns: minmax(88px, 0.36fr) 34px minmax(0, 2.1fr);
+      gap: 1rem;
+      align-items: start;
+      padding: 0.45rem 0;
+    }
+
+    .news-title {
+      grid-column: 3;
+      color: var(--muted);
+      font-size: 1.2rem;
+      line-height: 1.4;
+      font-family: var(--serif);
+    }
+
+    .news-icon {
+      width: 30px;
+      height: 30px;
+      display: grid;
+      place-items: center;
+      margin-top: -0.08rem;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: rgba(255, 253, 248, 0.7);
+      color: var(--plum);
+    }
+
+    .news-icon svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .news-item[data-type="travel"] .news-icon {
+      color: #557267;
+      background: rgba(205, 217, 198, 0.42);
+    }
+
+    .news-item[data-type="service"] .news-icon {
+      color: #8a6c22;
+      background: rgba(240, 215, 146, 0.42);
+    }
+
+    .news-item[data-type="milestone"] .news-icon {
+      color: #965f6b;
+      background: rgba(239, 200, 206, 0.45);
+    }
+
+    .time {
+      display: block;
+      justify-self: end;
+      padding-right: 0.15rem;
+      color: var(--ink);
+      font-family: var(--serif);
+      font-size: 1.2rem;
+      line-height: 1.4;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    #updates {
+      padding-top: clamp(3.2rem, 6vw, 5rem);
+      padding-bottom: clamp(1.8rem, 3vw, 2.5rem);
+    }
+
+    #updates .section-heading {
+      margin-bottom: 1.2rem;
+    }
+
+    .publications-list {
+      display: grid;
+      gap: 0;
+    }
+
+    .publication-item {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(210px, 0.55fr);
+      gap: 0.65rem 2rem;
+      padding: clamp(1.4rem, 3vw, 2rem) 0;
+    }
+
+    .publication-item + .publication-item { border-top: 1px solid var(--line); }
+
+    .publication-title {
+      grid-column: 1;
+      font-family: var(--serif);
+      font-size: clamp(1.12rem, 1.9vw, 1.5rem);
+      line-height: 1.32;
+    }
+
+    .publication-venue {
+      display: inline-block;
+      margin-left: 0.35rem;
+      padding: 0.12rem 0.5rem;
+      border-radius: 999px;
+      background: var(--plum-soft);
+      color: var(--plum);
+      font-family: var(--sans);
+      font-size: 0.66em;
+      font-weight: 750;
+      letter-spacing: 0.04em;
+      vertical-align: 0.13em;
+    }
+
+    .publication-authors {
+      grid-column: 1;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .publication-links {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .publication-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.65rem 0.8rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--paper);
+      text-decoration: none;
+      color: var(--plum);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .publication-links svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .split-section {
+      display: grid;
+      grid-template-columns: 1.45fr 0.75fr;
+      gap: clamp(2rem, 6vw, 5rem);
+      border-top: 1px solid var(--line);
+    }
+
+    .mini-section {
+      padding: clamp(2.8rem, 5vw, 4rem) 0 clamp(1.8rem, 3vw, 2.5rem);
+    }
+
+    .mini-section h2 {
+      margin: 0 0 2rem;
+      font-family: var(--serif);
+      font-size: clamp(1.85rem, 3.2vw, 2.8rem);
+      font-weight: 400;
+      letter-spacing: -0.04em;
+    }
+
+    .teaching-item,
+    .service-item {
+      padding: 0.65rem 0;
+    }
+
+    .teaching-item + .teaching-item,
+    .service-item + .service-item { margin-top: 0.65rem; }
+
+    .course-name {
+      margin-bottom: 0.28rem;
+      font-family: var(--serif);
+      font-size: 1.2rem;
+    }
+
+    .course-details,
+    .service-item {
+      color: var(--muted);
+      font-size: 0.87rem;
+    }
+
+    .footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 2.2rem 0 3rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.73rem;
+      font-weight: 650;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .footer-signoff {
+      color: var(--plum);
+      font-family: "Futura Handwritten", cursive;
+      font-size: 1rem;
+      font-weight: 400;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    .js .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 600ms var(--ease), transform 600ms var(--ease);
+    }
+
+    .js .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 820px) {
+      .nav-inner { min-height: 66px; }
+      .brand-name { display: none; }
+      .nav-links { gap: 1rem; font-size: 0.67rem; }
+
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 4rem;
+        padding-top: 4rem;
+      }
+
+      .portrait-column {
+        position: relative;
+        top: auto;
+        display: grid;
+        grid-template-columns: minmax(170px, 245px) minmax(170px, 1fr);
+        gap: 2rem;
+        align-items: end;
+      }
+
+      .social-links {
+        justify-content: flex-start;
+        width: auto;
+        margin: 0;
+      }
+
+      .section-heading {
+        grid-template-columns: minmax(110px, 0.35fr) minmax(0, 1fr);
+        gap: 2rem;
+      }
+
+      .news-item {
+        grid-template-columns: 78px 30px minmax(0, 1fr);
+        gap: 0.75rem;
+      }
+
+      .publication-item { grid-template-columns: 1fr; }
+      .publication-links {
+        grid-column: 1;
+        grid-row: auto;
+        justify-content: flex-start;
+      }
+
+      .split-section {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+    }
+
+    @media (max-width: 580px) {
+      html { scroll-padding-top: 9rem; }
+
+      .nav-inner,
+      .container { width: min(100% - 2rem, 1120px); }
+
+      .nav-inner {
+        padding: 0.7rem 0;
+        align-items: flex-start;
+        gap: 0.75rem;
+      }
+
+      .brand-mark { width: 34px; height: 34px; }
+
+      .nav-links {
+        max-width: none;
+        flex-wrap: nowrap;
+        justify-content: flex-end;
+        gap: 0.8rem;
+        font-size: 0.59rem;
+        letter-spacing: 0.08em;
+      }
+
+      .hero h1 { font-size: clamp(2.8rem, 13vw, 4rem); }
+
+      .portrait-column {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+
+      .profile-image-wrapper { width: min(82%, 280px); }
+
+      .social-links { justify-content: flex-start; }
+
+      .section-heading {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+
+      .section-heading h2 {
+        grid-column: 1;
+      }
+
+      .news-item {
+        grid-template-columns: 62px 28px minmax(0, 1fr);
+        gap: 0.45rem;
+        padding: 0.48rem 0;
+      }
+
+      .news-title {
+        grid-column: 3;
+        font-size: 0.92rem;
+      }
+
+      .time {
+        display: block;
+        font-size: 0.92rem;
+      }
+
+      .footer {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+      }
+      .js .reveal { opacity: 1; transform: none; }
+    }
+  </style>
 </head>
 <body>
-    <div id="particles-js"></div>
-    
-    <div class="container">
-        <!-- Header Section -->
-        <header class="header">
-            <div class="profile-content">
-                <div class="profile-image-wrapper">
-                    <img src="imgs/ava.jpg" alt="Yifan Zhang" class="profile-image">
-                </div>
-                <!-- <h1>YIFAN ZHANG</h1> -->
-               <div class="social-links">
-                    <a href="https://github.com/Yvonnefanf" target="_blank" aria-label="GitHub">
-                        <!-- <img src="https://img.shields.io/badge/GitHub--green?style=social&logo=github" alt="GitHub"> -->
-                         <img src="imgs/github.png" style="width: 30px; height: 30px; vertical-align: middle;"></img>
-                    </a>
-                    <a href="https://scholar.google.com/citations?user=pQ1qtUYAAAAJ" target="_blank" aria-label="Google Scholar">
-                        <!-- <img src="https://img.shields.io/badge/Google%20Scholar--green?style=social&logo=GoogleScholar" alt="Google Scholar"> -->
-                        <img src="imgs/google-scholar.png" style="width: 32px; height: 32px; vertical-align: middle;"></img>
-                    </a>
-                    <a href="https://www.linkedin.com/in/yifan-zhang-163409226/" target="_blank" aria-label="LinkedIn">
-                        <img src="imgs/linkedin.png" style="width: 30px; height: 30px; vertical-align: middle;"></img>
-                    </a>
-                    <a href="mailto:yifan.zhang_@u.nus.edu" target="_blank" aria-label="Email">
-                        <img src="imgs/email.png" style="width: 30px; height: 30px; vertical-align: middle;"></img>
-                    </a>
-                </div>
-                <!-- <span style="font-size: 12px; color: var(--text-secondary);"> Email: yifan.zhang_@u.nus.edu</span>
-                 -->
-            </div>
-            
-            
-            <div class="profile-content">
-                <p>
-                    I am <span class="highlight_2">Yifan ZHANG</span>! I am currently a <span class="highlight_2">PhD student</span> at SoC, National University of Singapore <img src="imgs/NUS.jpg" style="width: 20px; height: 20px; vertical-align: middle;"></img>, working in the <a href="https://research.nus.edu.sg/ubicomplab/" target="_blank">UbiComp Lab</a> under the supervision of <a href="https://www.brianlim.net/" target="_blank">Prof. Brian Y. Lim.</a>
-                    
-                    <br/>
-                    I completed my Master’s degree and Bachelor’s degree in Computer Science and Visual Communication Design at Donghua University <img src="imgs/Donghua_University_logo.png" style="width: 20px; height: 20px; vertical-align: middle;"></img>.
-                </p>
-                <p>
-                    My research interests include <span class="highlight_2">Explainable Artificial Intelligence (XAI)</span> and <span class="highlight_2">Human-Computer Interaction (HCI)</span>. 
-                    Specifically, I focus on designing and developing explainable AI techniques to improve the transparency of complex AI model decision-making processes. 
-                    Guided by human-centered principles, my work aims to provide cognitively accessible explanations that enhance overall interpretability.
-                    </p>
-                <!-- <div class="social-links">
-                    <a href="https://github.com/Yvonnefanf" target="_blank" aria-label="GitHub">
-                        <img src="https://img.shields.io/badge/GitHub--green?style=social&logo=github" alt="GitHub">
-                    </a>
-                    <a href="https://scholar.google.com/citations?user=pQ1qtUYAAAAJ" target="_blank" aria-label="Google Scholar">
-                        <img src="https://img.shields.io/badge/Google%20Scholar--green?style=social&logo=GoogleScholar" alt="Google Scholar">
-                    </a>
-                    <a href="https://www.linkedin.com/in/yifan-zhang-163409226/" target="_blank" aria-label="LinkedIn">
-                        <img src="https://img.shields.io/badge/LinkedIn--green?style=social&logo=Linkedin" alt="LinkedIn">
-                    </a>
-                </div> -->
-            </div>
-        </header>
-        
-        <!-- Publications Section -->
-         <section class="section">
-            <h2>🧅 News 𖥔 ࣪˖</h2>
-            <ul class="news-list" style="margin-bottom: 20px;">
-                
-                <li class="news-item">
-                    <div class="news-title"><span class="time">2026/12 </span> <svg t="1713948241859" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="1680" width="25" height="25"><path d="M243.684299 442.045143a51.216961 51.216961 0 0 1 33.195975 11.231992l291.459778 290.911778a30.303977 30.303977 0 0 1 11.093992 33.552975 38.472971 38.472971 0 0 1-22.159983 29.855977L51.758446 1020.144703c-13.61899 7.188995-30.391977 4.107997-40.56497-7.449994-11.431991-10.434992-14.471989-27.222979-7.423994-41.001969l210.38784-507.240614a57.202956 57.202956 0 0 1 29.526977-22.406983z m-47.988963 268.591796L110.840401 915.733782l73.760943-29.855977v0.028l11.093992-175.269866z m70.090947-160.540878v7.619994l-22.101984 302.05977 66.39295-29.856977-0.028-0.114 18.460986-216.299835-62.723952-63.408952z m114.409912 115.756912L369.160204 803.815868l0.114 0.029 107.013918-41.002969-96.090927-96.989926z m406.012691 81.833937c13.15999 1.416999 22.901983 12.89199 22.159983 26.102981-2.420998 12.52199-13.08499 21.772983-25.82998 22.405983a31.906976 31.906976 0 0 1-22.159983-26.102981c2.444998-12.49999 13.10299-21.722983 25.82998-22.349983z m-165.445874-58.323955a23.305982 23.305982 0 0 1 17.866987-1.302999c14.734989 3.752997 25.82998 11.202991 40.564969 14.899989 7.366994 3.752997 18.517986 7.505994 25.82898 11.202991l0.028-0.029c9.832993 2.733998 16.144988 12.294991 14.791989 22.405983a23.599982 23.599982 0 0 1-10.638992 15.883988 23.618982 23.618982 0 0 1-18.915986 2.797998l-66.449949-22.405983c-14.735989-3.753997-18.404986-14.899989-14.735989-29.856977a23.289982 23.289982 0 0 1 11.659991-13.59599z m290.893779-124.366905c6.797995-3.436997 13.54799 2.566998 20.294984 9.279993l1.064999 1.063999 0.533 0.534999 0.266 0.267c3.640997 7.449994 11.065992 14.955989 14.734988 22.405983a33.287975 33.287975 0 0 0 25.829981 11.202992h29.554977a20.254985 20.254985 0 0 1 18.461986 11.146991h-0.029c2.328998 4.763996 1.701999 9.504993 0.933 14.236989l-0.141 0.86c-0.4 2.437998-0.791999 4.873996-0.792 7.308994-7.366994 7.449994-18.460986 11.202991-25.82898 18.652986a26.55398 26.55398 0 0 0-11.093992 22.349983v33.608974c0 9.409993-5.289996 13.54999-11.336991 16.869987l-0.56 0.304-0.563999 0.3c-0.377 0.2-0.755999 0.397-1.134999 0.592999l-0.57 0.293-0.569999 0.293h-1.401999c-10.291992-0.014-17.243987-0.322-20.756985-7.506994a159.232879 159.232879 0 0 0-18.460985-26.10298 33.287975 33.287975 0 0 0-25.829981-11.145992h-27.297979c-10.247992-0.023-17.100987-0.503-20.632984-11.202991-2.966998-8.988993 1.225999-15.597988 6.774995-21.677984l0.485999-0.527a145.979889 145.979889 0 0 1 3.009998-3.123997l0.765999-0.774c7.366994-3.752997 14.791989-11.259991 22.159983-14.955988a34.114974 34.114974 0 0 0 11.093992-26.10298v-27.23598c0.012-10.573992 0.376-17.645987 11.036992-21.215983zM527.917083 617.20001c92.27993-67.161949 177.106865-97.017926 302.582769-44.755966v-0.028c14.734989 3.696997 22.159983 22.349983 11.206992 41.029969a25.82298 25.82298 0 0 1-14.956989 16.206987 25.83898 25.83898 0 0 1-22.022983-1.249999c-103.372921-44.811966-166.096873-22.405983-247.281812 37.305972-3.475997 3.474997-6.976995 3.683997-13.456989 3.695997h-1.277999a31.778976 31.778976 0 0 1-22.159984-11.201991c-7.366994-14.899989-7.366994-33.609974 7.367995-41.002969z m157.84888-323.497754a26.63298 26.63298 0 0 1 29.526977-7.449994c13.74999 3.102998 23.152982 15.804988 22.101983 29.855977a26.55398 26.55398 0 0 1-11.093991 22.349983l-140.209893 141.744892c-25.82998 29.799977-55.384958 59.655955-84.912936 89.511932a30.757977 30.757977 0 0 1-22.101983 7.335994 30.012977 30.012977 0 0 1-23.405982-13.939989 29.987977 29.987977 0 0 1-2.479998-27.119979l0.114 0.114c0-3.752997 3.697997-7.449994 7.366994-11.145992 106.985919-108.135918 118.07991-123.205906 225.094829-231.256824zM420.704165 180.818342a25.89598 25.89598 0 0 1 21.994983-1.239999 25.87998 25.87998 0 0 1 14.984988 16.139988c51.629961 126.731903 22.102983 212.603838-44.289966 305.868767a26.20198 26.20198 0 0 1-22.159983 11.145991 22.109983 22.109983 0 0 1-14.734989-3.695997c-13.08399-9.465993-16.337988-27.577979-7.367994-41.002969 59.082955-82.146937 77.544941-145.498889 36.979972-249.909809a27.343979 27.343979 0 0 1-0.753-21.880983 27.359979 27.359979 0 0 1 15.544988-15.424989zM793.519881 408.294169a19.463985 19.463985 0 0 1 17.615986-1.939999 19.451985 19.451985 0 0 1 11.881991 13.14299c7.367994 11.145992 3.697997 22.405983-11.093991 29.799978-33.195975 14.955989-62.722952 29.854977-95.919927 41.057968a20.231985 20.231985 0 0 1-20.119985-0.854999 20.214985 20.214985 0 0 1-9.406993-17.797986 25.220981 25.220981 0 0 1 14.791989-22.405983 696.10847 696.10847 0 0 1 92.27993-41.001969z m62.808952-14.927989c1.259999-13.14799 12.63099-22.986982 25.82898-22.349983h0.028c11.037992 0 22.102983 11.202991 18.404986 18.652986a20.949984 20.949984 0 0 1-4.316997 18.787986 20.969984 20.969984 0 0 1-17.842986 7.314994 21.367984 21.367984 0 0 1-15.976988-6.346995 21.349984 21.349984 0 0 1-6.124995-16.059988z m-571.995565-96.989926c10.122992-1.280999 19.617985 5.163996 22.159984 15.041989 7.366994 22.349983 14.791989 41.001969 22.102983 63.407951 4.089997 13.28999-2.179998 27.567979-14.735989 33.552975-11.064992 7.449994-22.101983 0-29.526978-14.956989-7.366994-22.348983-14.734989-41.001969-22.101983-63.407951-2.879998-15.329988 6.884995-30.189977 22.101983-33.637975z m295.214776-85.871934c5.381996-10.894992 18.267986-15.783988 29.526977-11.202992 10.329992 6.049995 14.967989 18.532986 11.093992 29.855977-11.093992 33.551974-25.82998 67.104949-40.620969 100.657924a22.133983 22.133983 0 0 1-22.102984 11.372991v-0.17a20.340985 20.340985 0 0 1-17.757986-9.620992 20.322985 20.322985 0 0 1-0.704-20.177985c9.930992-30.162977 22.839983-60.279954 36.033973-90.390931l2.263998-5.161996 2.266999-5.161996z m236.21682-89.340932c11.093992 0 14.791989 3.695997 18.460986 14.899988 3.697997 7.449994 3.697997 18.652986 7.367994 26.10198 0 11.203991 7.366994 14.956989 18.460986 18.652986a67.437949 67.437949 0 0 0 25.82998 7.449995l0.566 0.288999 0.565999 0.29c6.976995 3.572997 13.65999 7.445994 13.65999 18.073986a37.308972 37.308972 0 0 1-14.792989 18.652986 244.443814 244.443814 0 0 1-29.497977 11.202992 23.661982 23.661982 0 0 0-18.461986 18.652985 87.917933 87.917933 0 0 1-7.423995 29.799978 24.404981 24.404981 0 0 1-18.461986 14.955988c-9.955992 0-13.909989-5.999995-17.267986-12.65599l-0.287-0.573c-0.285-0.573-0.567-1.149999-0.85-1.726998-1.694999-5.033996-2.624998-9.325993-3.472997-13.54499l-0.539999-2.709998c-0.844999-4.219997-1.753999-8.509994-3.410998-13.54499a23.860982 23.860982 0 0 0-18.461986-18.709985c-7.366994-3.695997-18.460986-3.695997-25.82898-7.392995h0.029c-11.036992-3.752997-18.461986-7.505994-18.461986-22.405983 0-11.202991 7.424994-14.955989 18.461986-18.652985 7.366994-3.752997 14.791989-3.752997 22.159983-7.449995 11.092992 0 18.459986-7.449994 25.82798-18.652986a250.596809 250.596809 0 0 1 7.367995-26.10198c0.191-0.385 0.382-0.769999 0.573999-1.152999l0.288-0.573999 0.145-0.286 0.291-0.57c3.367997-6.531995 7.349994-12.316991 17.163987-12.31699z m-564.68457 93.179929c11.064992 0 22.159983 14.955989 22.159983 26.10198-0.721999 11.944991-10.164992 21.517984-22.102983 22.406983h-0.057c-14.734989 0-22.159983-11.203991-25.829981-26.10298 2.421998-12.52299 13.08599-21.773983 25.829981-22.405983z m383.362708-96.968926l0.459999 0.007c11.940991 0.858999 21.407984 10.406992 22.159984 22.349983a25.584981 25.584981 0 0 1-7.338995 18.680985 25.065981 25.065981 0 0 1-18.460986 7.477995h-0.029a21.424984 21.424984 0 0 1-15.995988-6.343996 21.405984 21.405984 0 0 1-6.162995-16.061987 25.584981 25.584981 0 0 1 7.366994-18.652986 25.065981 25.065981 0 0 1 18.461986-7.449994zM404.613177 0.845479a16.447987 16.447987 0 0 1 12.61999 0.922c10.661992 3.569997 11.024992 10.642992 11.037992 21.216983v1.132c0 7.449994-3.669997 18.709986-3.669997 26.10298-3.095998 9.379993 1.524999 16.087988 7.467994 22.428983l0.498 0.527999 0.250999 0.263 0.506 0.525c0.423 0.438 0.849999 0.874999 1.279999 1.309999l0.517 0.523999 0.517999 0.524c3.573997 3.613997 7.135995 6.357995 10.689992 9.057993l1.639999 1.244999c3.279998 2.496998 6.554995 5.063996 9.829992 8.349994a17.794986 17.794986 0 0 1 3.696997 22.405983 20.282985 20.282985 0 0 1-18.460985 11.202991c-11.093992 0-22.159983-3.695997-33.253975-3.695997-7.367994-3.752997-14.734989 0-22.102983 7.392994l-22.215983 22.519983c-7.367994 7.449994-14.791989 11.145992-22.102984 7.449994-10.715992-3.625997-11.080992-10.752992-11.092991-21.279983v-1.127c0-11.145992 3.696997-18.595986 3.696997-29.798977a34.114974 34.114974 0 0 0-11.093991-26.10298l0.084999-0.113c-7.366994-7.506994-14.791989-11.203991-22.159983-18.652986-7.366994-7.449994-11.035992-14.956989-7.366994-22.406983a22.332983 22.332983 0 0 1 22.159983-11.202991 48.829963 48.829963 0 0 1 29.498978 7.506994c11.257991 4.594996 24.154982-0.298 29.526977-11.202991 7.366994-3.753997 11.093992-11.202991 18.460986-18.709986a16.439987 16.439987 0 0 1 9.537993-8.314994z" p-id="1681" fill="#d4237a"></path></svg>
-                         One paper was accepted by <a href="https://chi2027.acm.org/" target="_blank">CHI'27</a>!</div>
-                </li>
-                
-                <li class="news-item">
-                    <div class="news-title"><span class="time">2026/12 </span> <svg t="1713948241859" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="1680" width="25" height="25"><path d="M243.684299 442.045143a51.216961 51.216961 0 0 1 33.195975 11.231992l291.459778 290.911778a30.303977 30.303977 0 0 1 11.093992 33.552975 38.472971 38.472971 0 0 1-22.159983 29.855977L51.758446 1020.144703c-13.61899 7.188995-30.391977 4.107997-40.56497-7.449994-11.431991-10.434992-14.471989-27.222979-7.423994-41.001969l210.38784-507.240614a57.202956 57.202956 0 0 1 29.526977-22.406983z m-47.988963 268.591796L110.840401 915.733782l73.760943-29.855977v0.028l11.093992-175.269866z m70.090947-160.540878v7.619994l-22.101984 302.05977 66.39295-29.856977-0.028-0.114 18.460986-216.299835-62.723952-63.408952z m114.409912 115.756912L369.160204 803.815868l0.114 0.029 107.013918-41.002969-96.090927-96.989926z m406.012691 81.833937c13.15999 1.416999 22.901983 12.89199 22.159983 26.102981-2.420998 12.52199-13.08499 21.772983-25.82998 22.405983a31.906976 31.906976 0 0 1-22.159983-26.102981c2.444998-12.49999 13.10299-21.722983 25.82998-22.349983z m-165.445874-58.323955a23.305982 23.305982 0 0 1 17.866987-1.302999c14.734989 3.752997 25.82998 11.202991 40.564969 14.899989 7.366994 3.752997 18.517986 7.505994 25.82898 11.202991l0.028-0.029c9.832993 2.733998 16.144988 12.294991 14.791989 22.405983a23.599982 23.599982 0 0 1-10.638992 15.883988 23.618982 23.618982 0 0 1-18.915986 2.797998l-66.449949-22.405983c-14.735989-3.753997-18.404986-14.899989-14.735989-29.856977a23.289982 23.289982 0 0 1 11.659991-13.59599z m290.893779-124.366905c6.797995-3.436997 13.54799 2.566998 20.294984 9.279993l1.064999 1.063999 0.533 0.534999 0.266 0.267c3.640997 7.449994 11.065992 14.955989 14.734988 22.405983a33.287975 33.287975 0 0 0 25.829981 11.202992h29.554977a20.254985 20.254985 0 0 1 18.461986 11.146991h-0.029c2.328998 4.763996 1.701999 9.504993 0.933 14.236989l-0.141 0.86c-0.4 2.437998-0.791999 4.873996-0.792 7.308994-7.366994 7.449994-18.460986 11.202991-25.82898 18.652986a26.55398 26.55398 0 0 0-11.093992 22.349983v33.608974c0 9.409993-5.289996 13.54999-11.336991 16.869987l-0.56 0.304-0.563999 0.3c-0.377 0.2-0.755999 0.397-1.134999 0.592999l-0.57 0.293-0.569999 0.293h-1.401999c-10.291992-0.014-17.243987-0.322-20.756985-7.506994a159.232879 159.232879 0 0 0-18.460985-26.10298 33.287975 33.287975 0 0 0-25.829981-11.145992h-27.297979c-10.247992-0.023-17.100987-0.503-20.632984-11.202991-2.966998-8.988993 1.225999-15.597988 6.774995-21.677984l0.485999-0.527a145.979889 145.979889 0 0 1 3.009998-3.123997l0.765999-0.774c7.366994-3.752997 14.791989-11.259991 22.159983-14.955988a34.114974 34.114974 0 0 0 11.093992-26.10298v-27.23598c0.012-10.573992 0.376-17.645987 11.036992-21.215983zM527.917083 617.20001c92.27993-67.161949 177.106865-97.017926 302.582769-44.755966v-0.028c14.734989 3.696997 22.159983 22.349983 11.206992 41.029969a25.82298 25.82298 0 0 1-14.956989 16.206987 25.83898 25.83898 0 0 1-22.022983-1.249999c-103.372921-44.811966-166.096873-22.405983-247.281812 37.305972-3.475997 3.474997-6.976995 3.683997-13.456989 3.695997h-1.277999a31.778976 31.778976 0 0 1-22.159984-11.201991c-7.366994-14.899989-7.366994-33.609974 7.367995-41.002969z m157.84888-323.497754a26.63298 26.63298 0 0 1 29.526977-7.449994c13.74999 3.102998 23.152982 15.804988 22.101983 29.855977a26.55398 26.55398 0 0 1-11.093991 22.349983l-140.209893 141.744892c-25.82998 29.799977-55.384958 59.655955-84.912936 89.511932a30.757977 30.757977 0 0 1-22.101983 7.335994 30.012977 30.012977 0 0 1-23.405982-13.939989 29.987977 29.987977 0 0 1-2.479998-27.119979l0.114 0.114c0-3.752997 3.697997-7.449994 7.366994-11.145992 106.985919-108.135918 118.07991-123.205906 225.094829-231.256824zM420.704165 180.818342a25.89598 25.89598 0 0 1 21.994983-1.239999 25.87998 25.87998 0 0 1 14.984988 16.139988c51.629961 126.731903 22.102983 212.603838-44.289966 305.868767a26.20198 26.20198 0 0 1-22.159983 11.145991 22.109983 22.109983 0 0 1-14.734989-3.695997c-13.08399-9.465993-16.337988-27.577979-7.367994-41.002969 59.082955-82.146937 77.544941-145.498889 36.979972-249.909809a27.343979 27.343979 0 0 1-0.753-21.880983 27.359979 27.359979 0 0 1 15.544988-15.424989zM793.519881 408.294169a19.463985 19.463985 0 0 1 17.615986-1.939999 19.451985 19.451985 0 0 1 11.881991 13.14299c7.367994 11.145992 3.697997 22.405983-11.093991 29.799978-33.195975 14.955989-62.722952 29.854977-95.919927 41.057968a20.231985 20.231985 0 0 1-20.119985-0.854999 20.214985 20.214985 0 0 1-9.406993-17.797986 25.220981 25.220981 0 0 1 14.791989-22.405983 696.10847 696.10847 0 0 1 92.27993-41.001969z m62.808952-14.927989c1.259999-13.14799 12.63099-22.986982 25.82898-22.349983h0.028c11.037992 0 22.102983 11.202991 18.404986 18.652986a20.949984 20.949984 0 0 1-4.316997 18.787986 20.969984 20.969984 0 0 1-17.842986 7.314994 21.367984 21.367984 0 0 1-15.976988-6.346995 21.349984 21.349984 0 0 1-6.124995-16.059988z m-571.995565-96.989926c10.122992-1.280999 19.617985 5.163996 22.159984 15.041989 7.366994 22.349983 14.791989 41.001969 22.102983 63.407951 4.089997 13.28999-2.179998 27.567979-14.735989 33.552975-11.064992 7.449994-22.101983 0-29.526978-14.956989-7.366994-22.348983-14.734989-41.001969-22.101983-63.407951-2.879998-15.329988 6.884995-30.189977 22.101983-33.637975z m295.214776-85.871934c5.381996-10.894992 18.267986-15.783988 29.526977-11.202992 10.329992 6.049995 14.967989 18.532986 11.093992 29.855977-11.093992 33.551974-25.82998 67.104949-40.620969 100.657924a22.133983 22.133983 0 0 1-22.102984 11.372991v-0.17a20.340985 20.340985 0 0 1-17.757986-9.620992 20.322985 20.322985 0 0 1-0.704-20.177985c9.930992-30.162977 22.839983-60.279954 36.033973-90.390931l2.263998-5.161996 2.266999-5.161996z m236.21682-89.340932c11.093992 0 14.791989 3.695997 18.460986 14.899988 3.697997 7.449994 3.697997 18.652986 7.367994 26.10198 0 11.203991 7.366994 14.956989 18.460986 18.652986a67.437949 67.437949 0 0 0 25.82998 7.449995l0.566 0.288999 0.565999 0.29c6.976995 3.572997 13.65999 7.445994 13.65999 18.073986a37.308972 37.308972 0 0 1-14.792989 18.652986 244.443814 244.443814 0 0 1-29.497977 11.202992 23.661982 23.661982 0 0 0-18.461986 18.652985 87.917933 87.917933 0 0 1-7.423995 29.799978 24.404981 24.404981 0 0 1-18.461986 14.955988c-9.955992 0-13.909989-5.999995-17.267986-12.65599l-0.287-0.573c-0.285-0.573-0.567-1.149999-0.85-1.726998-1.694999-5.033996-2.624998-9.325993-3.472997-13.54499l-0.539999-2.709998c-0.844999-4.219997-1.753999-8.509994-3.410998-13.54499a23.860982 23.860982 0 0 0-18.461986-18.709985c-7.366994-3.695997-18.460986-3.695997-25.82898-7.392995h0.029c-11.036992-3.752997-18.461986-7.505994-18.461986-22.405983 0-11.202991 7.424994-14.955989 18.461986-18.652985 7.366994-3.752997 14.791989-3.752997 22.159983-7.449995 11.092992 0 18.459986-7.449994 25.82798-18.652986a250.596809 250.596809 0 0 1 7.367995-26.10198c0.191-0.385 0.382-0.769999 0.573999-1.152999l0.288-0.573999 0.145-0.286 0.291-0.57c3.367997-6.531995 7.349994-12.316991 17.163987-12.31699z m-564.68457 93.179929c11.064992 0 22.159983 14.955989 22.159983 26.10198-0.721999 11.944991-10.164992 21.517984-22.102983 22.406983h-0.057c-14.734989 0-22.159983-11.203991-25.829981-26.10298 2.421998-12.52299 13.08599-21.773983 25.829981-22.405983z m383.362708-96.968926l0.459999 0.007c11.940991 0.858999 21.407984 10.406992 22.159984 22.349983a25.584981 25.584981 0 0 1-7.338995 18.680985 25.065981 25.065981 0 0 1-18.460986 7.477995h-0.029a21.424984 21.424984 0 0 1-15.995988-6.343996 21.405984 21.405984 0 0 1-6.162995-16.061987 25.584981 25.584981 0 0 1 7.366994-18.652986 25.065981 25.065981 0 0 1 18.461986-7.449994zM404.613177 0.845479a16.447987 16.447987 0 0 1 12.61999 0.922c10.661992 3.569997 11.024992 10.642992 11.037992 21.216983v1.132c0 7.449994-3.669997 18.709986-3.669997 26.10298-3.095998 9.379993 1.524999 16.087988 7.467994 22.428983l0.498 0.527999 0.250999 0.263 0.506 0.525c0.423 0.438 0.849999 0.874999 1.279999 1.309999l0.517 0.523999 0.517999 0.524c3.573997 3.613997 7.135995 6.357995 10.689992 9.057993l1.639999 1.244999c3.279998 2.496998 6.554995 5.063996 9.829992 8.349994a17.794986 17.794986 0 0 1 3.696997 22.405983 20.282985 20.282985 0 0 1-18.460985 11.202991c-11.093992 0-22.159983-3.695997-33.253975-3.695997-7.367994-3.752997-14.734989 0-22.102983 7.392994l-22.215983 22.519983c-7.367994 7.449994-14.791989 11.145992-22.102984 7.449994-10.715992-3.625997-11.080992-10.752992-11.092991-21.279983v-1.127c0-11.145992 3.696997-18.595986 3.696997-29.798977a34.114974 34.114974 0 0 0-11.093991-26.10298l0.084999-0.113c-7.366994-7.506994-14.791989-11.203991-22.159983-18.652986-7.366994-7.449994-11.035992-14.956989-7.366994-22.406983a22.332983 22.332983 0 0 1 22.159983-11.202991 48.829963 48.829963 0 0 1 29.498978 7.506994c11.257991 4.594996 24.154982-0.298 29.526977-11.202991 7.366994-3.753997 11.093992-11.202991 18.460986-18.709986a16.439987 16.439987 0 0 1 9.537993-8.314994z" p-id="1681" fill="#d4237a"></path></svg>
-                         One paper was accepted by <a href="https://conf.researchr.org/track/icse-2027/icse-2027-software-engineering-education-and-training--seet-" target="_blank">ICSE'27 SEET</a>! 
-                         It was a pleasure collaborating with <a href="https://www.manuelrigger.at/" target="_blank">Manuel Rigger</a>! </div>
-                </li>
-                               
-                 <li class="news-item">
-                    <div class="news-title"><span class="time">2026/09 </span> Invited to serve as Area Chair at <a href="https://iab-agents.github.io/">NeurIPS'26 IAB Workshop.</a></div>
-                </li>
-
-                 <li class="news-item">
-                    <div class="news-title"><span class="time">2026/07 </span> ✈️ I attended the <a class="highlight" href="https://programs.sigchi.org/iui/2026/program" target="_blank">IUI'26</a> in Limassol, Cyprus 🇨🇾. </div>
-                </li>
-                <li class="news-item">
-                    <div class="news-title"><span class="time">2026/04 </span> ✈️ I attended the <a class="highlight" href="https://programs.sigchi.org/chi/2026/program" target="_blank">CHI'26</a> in Barcelona, Spain 🇪🇸. </div>
-                </li>
-                <li class="news-item">
-                    <div class="news-title"><span class="time">2026/02 </span> <svg t="1713948241859" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="1680" width="25" height="25"><path d="M243.684299 442.045143a51.216961 51.216961 0 0 1 33.195975 11.231992l291.459778 290.911778a30.303977 30.303977 0 0 1 11.093992 33.552975 38.472971 38.472971 0 0 1-22.159983 29.855977L51.758446 1020.144703c-13.61899 7.188995-30.391977 4.107997-40.56497-7.449994-11.431991-10.434992-14.471989-27.222979-7.423994-41.001969l210.38784-507.240614a57.202956 57.202956 0 0 1 29.526977-22.406983z m-47.988963 268.591796L110.840401 915.733782l73.760943-29.855977v0.028l11.093992-175.269866z m70.090947-160.540878v7.619994l-22.101984 302.05977 66.39295-29.856977-0.028-0.114 18.460986-216.299835-62.723952-63.408952z m114.409912 115.756912L369.160204 803.815868l0.114 0.029 107.013918-41.002969-96.090927-96.989926z m406.012691 81.833937c13.15999 1.416999 22.901983 12.89199 22.159983 26.102981-2.420998 12.52199-13.08499 21.772983-25.82998 22.405983a31.906976 31.906976 0 0 1-22.159983-26.102981c2.444998-12.49999 13.10299-21.722983 25.82998-22.349983z m-165.445874-58.323955a23.305982 23.305982 0 0 1 17.866987-1.302999c14.734989 3.752997 25.82998 11.202991 40.564969 14.899989 7.366994 3.752997 18.517986 7.505994 25.82898 11.202991l0.028-0.029c9.832993 2.733998 16.144988 12.294991 14.791989 22.405983a23.599982 23.599982 0 0 1-10.638992 15.883988 23.618982 23.618982 0 0 1-18.915986 2.797998l-66.449949-22.405983c-14.735989-3.753997-18.404986-14.899989-14.735989-29.856977a23.289982 23.289982 0 0 1 11.659991-13.59599z m290.893779-124.366905c6.797995-3.436997 13.54799 2.566998 20.294984 9.279993l1.064999 1.063999 0.533 0.534999 0.266 0.267c3.640997 7.449994 11.065992 14.955989 14.734988 22.405983a33.287975 33.287975 0 0 0 25.829981 11.202992h29.554977a20.254985 20.254985 0 0 1 18.461986 11.146991h-0.029c2.328998 4.763996 1.701999 9.504993 0.933 14.236989l-0.141 0.86c-0.4 2.437998-0.791999 4.873996-0.792 7.308994-7.366994 7.449994-18.460986 11.202991-25.82898 18.652986a26.55398 26.55398 0 0 0-11.093992 22.349983v33.608974c0 9.409993-5.289996 13.54999-11.336991 16.869987l-0.56 0.304-0.563999 0.3c-0.377 0.2-0.755999 0.397-1.134999 0.592999l-0.57 0.293-0.569999 0.293h-1.401999c-10.291992-0.014-17.243987-0.322-20.756985-7.506994a159.232879 159.232879 0 0 0-18.460985-26.10298 33.287975 33.287975 0 0 0-25.829981-11.145992h-27.297979c-10.247992-0.023-17.100987-0.503-20.632984-11.202991-2.966998-8.988993 1.225999-15.597988 6.774995-21.677984l0.485999-0.527a145.979889 145.979889 0 0 1 3.009998-3.123997l0.765999-0.774c7.366994-3.752997 14.791989-11.259991 22.159983-14.955988a34.114974 34.114974 0 0 0 11.093992-26.10298v-27.23598c0.012-10.573992 0.376-17.645987 11.036992-21.215983zM527.917083 617.20001c92.27993-67.161949 177.106865-97.017926 302.582769-44.755966v-0.028c14.734989 3.696997 22.159983 22.349983 11.206992 41.029969a25.82298 25.82298 0 0 1-14.956989 16.206987 25.83898 25.83898 0 0 1-22.022983-1.249999c-103.372921-44.811966-166.096873-22.405983-247.281812 37.305972-3.475997 3.474997-6.976995 3.683997-13.456989 3.695997h-1.277999a31.778976 31.778976 0 0 1-22.159984-11.201991c-7.366994-14.899989-7.366994-33.609974 7.367995-41.002969z m157.84888-323.497754a26.63298 26.63298 0 0 1 29.526977-7.449994c13.74999 3.102998 23.152982 15.804988 22.101983 29.855977a26.55398 26.55398 0 0 1-11.093991 22.349983l-140.209893 141.744892c-25.82998 29.799977-55.384958 59.655955-84.912936 89.511932a30.757977 30.757977 0 0 1-22.101983 7.335994 30.012977 30.012977 0 0 1-23.405982-13.939989 29.987977 29.987977 0 0 1-2.479998-27.119979l0.114 0.114c0-3.752997 3.697997-7.449994 7.366994-11.145992 106.985919-108.135918 118.07991-123.205906 225.094829-231.256824zM420.704165 180.818342a25.89598 25.89598 0 0 1 21.994983-1.239999 25.87998 25.87998 0 0 1 14.984988 16.139988c51.629961 126.731903 22.102983 212.603838-44.289966 305.868767a26.20198 26.20198 0 0 1-22.159983 11.145991 22.109983 22.109983 0 0 1-14.734989-3.695997c-13.08399-9.465993-16.337988-27.577979-7.367994-41.002969 59.082955-82.146937 77.544941-145.498889 36.979972-249.909809a27.343979 27.343979 0 0 1-0.753-21.880983 27.359979 27.359979 0 0 1 15.544988-15.424989zM793.519881 408.294169a19.463985 19.463985 0 0 1 17.615986-1.939999 19.451985 19.451985 0 0 1 11.881991 13.14299c7.367994 11.145992 3.697997 22.405983-11.093991 29.799978-33.195975 14.955989-62.722952 29.854977-95.919927 41.057968a20.231985 20.231985 0 0 1-20.119985-0.854999 20.214985 20.214985 0 0 1-9.406993-17.797986 25.220981 25.220981 0 0 1 14.791989-22.405983 696.10847 696.10847 0 0 1 92.27993-41.001969z m62.808952-14.927989c1.259999-13.14799 12.63099-22.986982 25.82898-22.349983h0.028c11.037992 0 22.102983 11.202991 18.404986 18.652986a20.949984 20.949984 0 0 1-4.316997 18.787986 20.969984 20.969984 0 0 1-17.842986 7.314994 21.367984 21.367984 0 0 1-15.976988-6.346995 21.349984 21.349984 0 0 1-6.124995-16.059988z m-571.995565-96.989926c10.122992-1.280999 19.617985 5.163996 22.159984 15.041989 7.366994 22.349983 14.791989 41.001969 22.102983 63.407951 4.089997 13.28999-2.179998 27.567979-14.735989 33.552975-11.064992 7.449994-22.101983 0-29.526978-14.956989-7.366994-22.348983-14.734989-41.001969-22.101983-63.407951-2.879998-15.329988 6.884995-30.189977 22.101983-33.637975z m295.214776-85.871934c5.381996-10.894992 18.267986-15.783988 29.526977-11.202992 10.329992 6.049995 14.967989 18.532986 11.093992 29.855977-11.093992 33.551974-25.82998 67.104949-40.620969 100.657924a22.133983 22.133983 0 0 1-22.102984 11.372991v-0.17a20.340985 20.340985 0 0 1-17.757986-9.620992 20.322985 20.322985 0 0 1-0.704-20.177985c9.930992-30.162977 22.839983-60.279954 36.033973-90.390931l2.263998-5.161996 2.266999-5.161996z m236.21682-89.340932c11.093992 0 14.791989 3.695997 18.460986 14.899988 3.697997 7.449994 3.697997 18.652986 7.367994 26.10198 0 11.203991 7.366994 14.956989 18.460986 18.652986a67.437949 67.437949 0 0 0 25.82998 7.449995l0.566 0.288999 0.565999 0.29c6.976995 3.572997 13.65999 7.445994 13.65999 18.073986a37.308972 37.308972 0 0 1-14.792989 18.652986 244.443814 244.443814 0 0 1-29.497977 11.202992 23.661982 23.661982 0 0 0-18.461986 18.652985 87.917933 87.917933 0 0 1-7.423995 29.799978 24.404981 24.404981 0 0 1-18.461986 14.955988c-9.955992 0-13.909989-5.999995-17.267986-12.65599l-0.287-0.573c-0.285-0.573-0.567-1.149999-0.85-1.726998-1.694999-5.033996-2.624998-9.325993-3.472997-13.54499l-0.539999-2.709998c-0.844999-4.219997-1.753999-8.509994-3.410998-13.54499a23.860982 23.860982 0 0 0-18.461986-18.709985c-7.366994-3.695997-18.460986-3.695997-25.82898-7.392995h0.029c-11.036992-3.752997-18.461986-7.505994-18.461986-22.405983 0-11.202991 7.424994-14.955989 18.461986-18.652985 7.366994-3.752997 14.791989-3.752997 22.159983-7.449995 11.092992 0 18.459986-7.449994 25.82798-18.652986a250.596809 250.596809 0 0 1 7.367995-26.10198c0.191-0.385 0.382-0.769999 0.573999-1.152999l0.288-0.573999 0.145-0.286 0.291-0.57c3.367997-6.531995 7.349994-12.316991 17.163987-12.31699z m-564.68457 93.179929c11.064992 0 22.159983 14.955989 22.159983 26.10198-0.721999 11.944991-10.164992 21.517984-22.102983 22.406983h-0.057c-14.734989 0-22.159983-11.203991-25.829981-26.10298 2.421998-12.52299 13.08599-21.773983 25.829981-22.405983z m383.362708-96.968926l0.459999 0.007c11.940991 0.858999 21.407984 10.406992 22.159984 22.349983a25.584981 25.584981 0 0 1-7.338995 18.680985 25.065981 25.065981 0 0 1-18.460986 7.477995h-0.029a21.424984 21.424984 0 0 1-15.995988-6.343996 21.405984 21.405984 0 0 1-6.162995-16.061987 25.584981 25.584981 0 0 1 7.366994-18.652986 25.065981 25.065981 0 0 1 18.461986-7.449994zM404.613177 0.845479a16.447987 16.447987 0 0 1 12.61999 0.922c10.661992 3.569997 11.024992 10.642992 11.037992 21.216983v1.132c0 7.449994-3.669997 18.709986-3.669997 26.10298-3.095998 9.379993 1.524999 16.087988 7.467994 22.428983l0.498 0.527999 0.250999 0.263 0.506 0.525c0.423 0.438 0.849999 0.874999 1.279999 1.309999l0.517 0.523999 0.517999 0.524c3.573997 3.613997 7.135995 6.357995 10.689992 9.057993l1.639999 1.244999c3.279998 2.496998 6.554995 5.063996 9.829992 8.349994a17.794986 17.794986 0 0 1 3.696997 22.405983 20.282985 20.282985 0 0 1-18.460985 11.202991c-11.093992 0-22.159983-3.695997-33.253975-3.695997-7.367994-3.752997-14.734989 0-22.102983 7.392994l-22.215983 22.519983c-7.367994 7.449994-14.791989 11.145992-22.102984 7.449994-10.715992-3.625997-11.080992-10.752992-11.092991-21.279983v-1.127c0-11.145992 3.696997-18.595986 3.696997-29.798977a34.114974 34.114974 0 0 0-11.093991-26.10298l0.084999-0.113c-7.366994-7.506994-14.791989-11.203991-22.159983-18.652986-7.366994-7.449994-11.035992-14.956989-7.366994-22.406983a22.332983 22.332983 0 0 1 22.159983-11.202991 48.829963 48.829963 0 0 1 29.498978 7.506994c11.257991 4.594996 24.154982-0.298 29.526977-11.202991 7.366994-3.753997 11.093992-11.202991 18.460986-18.709986a16.439987 16.439987 0 0 1 9.537993-8.314994z" p-id="1681" fill="#d4237a"></path></svg>
-                         Two papers were accepted by <a href="https://chi2026.acm.org/" target="_blank">CHI'26</a>. Congrats to <a href="https://philrainv.github.io/" target="_blank">Yuang</a> and me! </div>
-                </li>
-                <li class="news-item">
-                    <div class="news-title"><span class="time">2026/01 </span> <svg t="1713948241859" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="1680" width="25" height="25"><path d="M243.684299 442.045143a51.216961 51.216961 0 0 1 33.195975 11.231992l291.459778 290.911778a30.303977 30.303977 0 0 1 11.093992 33.552975 38.472971 38.472971 0 0 1-22.159983 29.855977L51.758446 1020.144703c-13.61899 7.188995-30.391977 4.107997-40.56497-7.449994-11.431991-10.434992-14.471989-27.222979-7.423994-41.001969l210.38784-507.240614a57.202956 57.202956 0 0 1 29.526977-22.406983z m-47.988963 268.591796L110.840401 915.733782l73.760943-29.855977v0.028l11.093992-175.269866z m70.090947-160.540878v7.619994l-22.101984 302.05977 66.39295-29.856977-0.028-0.114 18.460986-216.299835-62.723952-63.408952z m114.409912 115.756912L369.160204 803.815868l0.114 0.029 107.013918-41.002969-96.090927-96.989926z m406.012691 81.833937c13.15999 1.416999 22.901983 12.89199 22.159983 26.102981-2.420998 12.52199-13.08499 21.772983-25.82998 22.405983a31.906976 31.906976 0 0 1-22.159983-26.102981c2.444998-12.49999 13.10299-21.722983 25.82998-22.349983z m-165.445874-58.323955a23.305982 23.305982 0 0 1 17.866987-1.302999c14.734989 3.752997 25.82998 11.202991 40.564969 14.899989 7.366994 3.752997 18.517986 7.505994 25.82898 11.202991l0.028-0.029c9.832993 2.733998 16.144988 12.294991 14.791989 22.405983a23.599982 23.599982 0 0 1-10.638992 15.883988 23.618982 23.618982 0 0 1-18.915986 2.797998l-66.449949-22.405983c-14.735989-3.753997-18.404986-14.899989-14.735989-29.856977a23.289982 23.289982 0 0 1 11.659991-13.59599z m290.893779-124.366905c6.797995-3.436997 13.54799 2.566998 20.294984 9.279993l1.064999 1.063999 0.533 0.534999 0.266 0.267c3.640997 7.449994 11.065992 14.955989 14.734988 22.405983a33.287975 33.287975 0 0 0 25.829981 11.202992h29.554977a20.254985 20.254985 0 0 1 18.461986 11.146991h-0.029c2.328998 4.763996 1.701999 9.504993 0.933 14.236989l-0.141 0.86c-0.4 2.437998-0.791999 4.873996-0.792 7.308994-7.366994 7.449994-18.460986 11.202991-25.82898 18.652986a26.55398 26.55398 0 0 0-11.093992 22.349983v33.608974c0 9.409993-5.289996 13.54999-11.336991 16.869987l-0.56 0.304-0.563999 0.3c-0.377 0.2-0.755999 0.397-1.134999 0.592999l-0.57 0.293-0.569999 0.293h-1.401999c-10.291992-0.014-17.243987-0.322-20.756985-7.506994a159.232879 159.232879 0 0 0-18.460985-26.10298 33.287975 33.287975 0 0 0-25.829981-11.145992h-27.297979c-10.247992-0.023-17.100987-0.503-20.632984-11.202991-2.966998-8.988993 1.225999-15.597988 6.774995-21.677984l0.485999-0.527a145.979889 145.979889 0 0 1 3.009998-3.123997l0.765999-0.774c7.366994-3.752997 14.791989-11.259991 22.159983-14.955988a34.114974 34.114974 0 0 0 11.093992-26.10298v-27.23598c0.012-10.573992 0.376-17.645987 11.036992-21.215983zM527.917083 617.20001c92.27993-67.161949 177.106865-97.017926 302.582769-44.755966v-0.028c14.734989 3.696997 22.159983 22.349983 11.206992 41.029969a25.82298 25.82298 0 0 1-14.956989 16.206987 25.83898 25.83898 0 0 1-22.022983-1.249999c-103.372921-44.811966-166.096873-22.405983-247.281812 37.305972-3.475997 3.474997-6.976995 3.683997-13.456989 3.695997h-1.277999a31.778976 31.778976 0 0 1-22.159984-11.201991c-7.366994-14.899989-7.366994-33.609974 7.367995-41.002969z m157.84888-323.497754a26.63298 26.63298 0 0 1 29.526977-7.449994c13.74999 3.102998 23.152982 15.804988 22.101983 29.855977a26.55398 26.55398 0 0 1-11.093991 22.349983l-140.209893 141.744892c-25.82998 29.799977-55.384958 59.655955-84.912936 89.511932a30.757977 30.757977 0 0 1-22.101983 7.335994 30.012977 30.012977 0 0 1-23.405982-13.939989 29.987977 29.987977 0 0 1-2.479998-27.119979l0.114 0.114c0-3.752997 3.697997-7.449994 7.366994-11.145992 106.985919-108.135918 118.07991-123.205906 225.094829-231.256824zM420.704165 180.818342a25.89598 25.89598 0 0 1 21.994983-1.239999 25.87998 25.87998 0 0 1 14.984988 16.139988c51.629961 126.731903 22.102983 212.603838-44.289966 305.868767a26.20198 26.20198 0 0 1-22.159983 11.145991 22.109983 22.109983 0 0 1-14.734989-3.695997c-13.08399-9.465993-16.337988-27.577979-7.367994-41.002969 59.082955-82.146937 77.544941-145.498889 36.979972-249.909809a27.343979 27.343979 0 0 1-0.753-21.880983 27.359979 27.359979 0 0 1 15.544988-15.424989zM793.519881 408.294169a19.463985 19.463985 0 0 1 17.615986-1.939999 19.451985 19.451985 0 0 1 11.881991 13.14299c7.367994 11.145992 3.697997 22.405983-11.093991 29.799978-33.195975 14.955989-62.722952 29.854977-95.919927 41.057968a20.231985 20.231985 0 0 1-20.119985-0.854999 20.214985 20.214985 0 0 1-9.406993-17.797986 25.220981 25.220981 0 0 1 14.791989-22.405983 696.10847 696.10847 0 0 1 92.27993-41.001969z m62.808952-14.927989c1.259999-13.14799 12.63099-22.986982 25.82898-22.349983h0.028c11.037992 0 22.102983 11.202991 18.404986 18.652986a20.949984 20.949984 0 0 1-4.316997 18.787986 20.969984 20.969984 0 0 1-17.842986 7.314994 21.367984 21.367984 0 0 1-15.976988-6.346995 21.349984 21.349984 0 0 1-6.124995-16.059988z m-571.995565-96.989926c10.122992-1.280999 19.617985 5.163996 22.159984 15.041989 7.366994 22.349983 14.791989 41.001969 22.102983 63.407951 4.089997 13.28999-2.179998 27.567979-14.735989 33.552975-11.064992 7.449994-22.101983 0-29.526978-14.956989-7.366994-22.348983-14.734989-41.001969-22.101983-63.407951-2.879998-15.329988 6.884995-30.189977 22.101983-33.637975z m295.214776-85.871934c5.381996-10.894992 18.267986-15.783988 29.526977-11.202992 10.329992 6.049995 14.967989 18.532986 11.093992 29.855977-11.093992 33.551974-25.82998 67.104949-40.620969 100.657924a22.133983 22.133983 0 0 1-22.102984 11.372991v-0.17a20.340985 20.340985 0 0 1-17.757986-9.620992 20.322985 20.322985 0 0 1-0.704-20.177985c9.930992-30.162977 22.839983-60.279954 36.033973-90.390931l2.263998-5.161996 2.266999-5.161996z m236.21682-89.340932c11.093992 0 14.791989 3.695997 18.460986 14.899988 3.697997 7.449994 3.697997 18.652986 7.367994 26.10198 0 11.203991 7.366994 14.956989 18.460986 18.652986a67.437949 67.437949 0 0 0 25.82998 7.449995l0.566 0.288999 0.565999 0.29c6.976995 3.572997 13.65999 7.445994 13.65999 18.073986a37.308972 37.308972 0 0 1-14.792989 18.652986 244.443814 244.443814 0 0 1-29.497977 11.202992 23.661982 23.661982 0 0 0-18.461986 18.652985 87.917933 87.917933 0 0 1-7.423995 29.799978 24.404981 24.404981 0 0 1-18.461986 14.955988c-9.955992 0-13.909989-5.999995-17.267986-12.65599l-0.287-0.573c-0.285-0.573-0.567-1.149999-0.85-1.726998-1.694999-5.033996-2.624998-9.325993-3.472997-13.54499l-0.539999-2.709998c-0.844999-4.219997-1.753999-8.509994-3.410998-13.54499a23.860982 23.860982 0 0 0-18.461986-18.709985c-7.366994-3.695997-18.460986-3.695997-25.82898-7.392995h0.029c-11.036992-3.752997-18.461986-7.505994-18.461986-22.405983 0-11.202991 7.424994-14.955989 18.461986-18.652985 7.366994-3.752997 14.791989-3.752997 22.159983-7.449995 11.092992 0 18.459986-7.449994 25.82798-18.652986a250.596809 250.596809 0 0 1 7.367995-26.10198c0.191-0.385 0.382-0.769999 0.573999-1.152999l0.288-0.573999 0.145-0.286 0.291-0.57c3.367997-6.531995 7.349994-12.316991 17.163987-12.31699z m-564.68457 93.179929c11.064992 0 22.159983 14.955989 22.159983 26.10198-0.721999 11.944991-10.164992 21.517984-22.102983 22.406983h-0.057c-14.734989 0-22.159983-11.203991-25.829981-26.10298 2.421998-12.52299 13.08599-21.773983 25.829981-22.405983z m383.362708-96.968926l0.459999 0.007c11.940991 0.858999 21.407984 10.406992 22.159984 22.349983a25.584981 25.584981 0 0 1-7.338995 18.680985 25.065981 25.065981 0 0 1-18.460986 7.477995h-0.029a21.424984 21.424984 0 0 1-15.995988-6.343996 21.405984 21.405984 0 0 1-6.162995-16.061987 25.584981 25.584981 0 0 1 7.366994-18.652986 25.065981 25.065981 0 0 1 18.461986-7.449994zM404.613177 0.845479a16.447987 16.447987 0 0 1 12.61999 0.922c10.661992 3.569997 11.024992 10.642992 11.037992 21.216983v1.132c0 7.449994-3.669997 18.709986-3.669997 26.10298-3.095998 9.379993 1.524999 16.087988 7.467994 22.428983l0.498 0.527999 0.250999 0.263 0.506 0.525c0.423 0.438 0.849999 0.874999 1.279999 1.309999l0.517 0.523999 0.517999 0.524c3.573997 3.613997 7.135995 6.357995 10.689992 9.057993l1.639999 1.244999c3.279998 2.496998 6.554995 5.063996 9.829992 8.349994a17.794986 17.794986 0 0 1 3.696997 22.405983 20.282985 20.282985 0 0 1-18.460985 11.202991c-11.093992 0-22.159983-3.695997-33.253975-3.695997-7.367994-3.752997-14.734989 0-22.102983 7.392994l-22.215983 22.519983c-7.367994 7.449994-14.791989 11.145992-22.102984 7.449994-10.715992-3.625997-11.080992-10.752992-11.092991-21.279983v-1.127c0-11.145992 3.696997-18.595986 3.696997-29.798977a34.114974 34.114974 0 0 0-11.093991-26.10298l0.084999-0.113c-7.366994-7.506994-14.791989-11.203991-22.159983-18.652986-7.366994-7.449994-11.035992-14.956989-7.366994-22.406983a22.332983 22.332983 0 0 1 22.159983-11.202991 48.829963 48.829963 0 0 1 29.498978 7.506994c11.257991 4.594996 24.154982-0.298 29.526977-11.202991 7.366994-3.753997 11.093992-11.202991 18.460986-18.709986a16.439987 16.439987 0 0 1 9.537993-8.314994z" p-id="1681" fill="#d4237a"></path></svg>
-                        One paper was accepted by <a href="https://iui.acm.org/2026/" target="_blank">IUI'26</a>. Congrats to <a href="https://legionking.github.io/" target="_blank">Fei</a>! </div>
-                </li>
-                <li class="news-item">
-                    <div class="news-title"><span class="time">2025/11 </span> ✈️ I attended the <a class="highlight" href="https://conf.researchr.org/home/ase-2025" target="_blank">ASE'25</a> in Seoul, South Korea 🇰🇷. </div>
-                </li>
-                <li class="news-item">
-                    <div class="news-title"><span class="time">2025/09 </span> <svg t="1713948241859" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="1680" width="25" height="25"><path d="M243.684299 442.045143a51.216961 51.216961 0 0 1 33.195975 11.231992l291.459778 290.911778a30.303977 30.303977 0 0 1 11.093992 33.552975 38.472971 38.472971 0 0 1-22.159983 29.855977L51.758446 1020.144703c-13.61899 7.188995-30.391977 4.107997-40.56497-7.449994-11.431991-10.434992-14.471989-27.222979-7.423994-41.001969l210.38784-507.240614a57.202956 57.202956 0 0 1 29.526977-22.406983z m-47.988963 268.591796L110.840401 915.733782l73.760943-29.855977v0.028l11.093992-175.269866z m70.090947-160.540878v7.619994l-22.101984 302.05977 66.39295-29.856977-0.028-0.114 18.460986-216.299835-62.723952-63.408952z m114.409912 115.756912L369.160204 803.815868l0.114 0.029 107.013918-41.002969-96.090927-96.989926z m406.012691 81.833937c13.15999 1.416999 22.901983 12.89199 22.159983 26.102981-2.420998 12.52199-13.08499 21.772983-25.82998 22.405983a31.906976 31.906976 0 0 1-22.159983-26.102981c2.444998-12.49999 13.10299-21.722983 25.82998-22.349983z m-165.445874-58.323955a23.305982 23.305982 0 0 1 17.866987-1.302999c14.734989 3.752997 25.82998 11.202991 40.564969 14.899989 7.366994 3.752997 18.517986 7.505994 25.82898 11.202991l0.028-0.029c9.832993 2.733998 16.144988 12.294991 14.791989 22.405983a23.599982 23.599982 0 0 1-10.638992 15.883988 23.618982 23.618982 0 0 1-18.915986 2.797998l-66.449949-22.405983c-14.735989-3.753997-18.404986-14.899989-14.735989-29.856977a23.289982 23.289982 0 0 1 11.659991-13.59599z m290.893779-124.366905c6.797995-3.436997 13.54799 2.566998 20.294984 9.279993l1.064999 1.063999 0.533 0.534999 0.266 0.267c3.640997 7.449994 11.065992 14.955989 14.734988 22.405983a33.287975 33.287975 0 0 0 25.829981 11.202992h29.554977a20.254985 20.254985 0 0 1 18.461986 11.146991h-0.029c2.328998 4.763996 1.701999 9.504993 0.933 14.236989l-0.141 0.86c-0.4 2.437998-0.791999 4.873996-0.792 7.308994-7.366994 7.449994-18.460986 11.202991-25.82898 18.652986a26.55398 26.55398 0 0 0-11.093992 22.349983v33.608974c0 9.409993-5.289996 13.54999-11.336991 16.869987l-0.56 0.304-0.563999 0.3c-0.377 0.2-0.755999 0.397-1.134999 0.592999l-0.57 0.293-0.569999 0.293h-1.401999c-10.291992-0.014-17.243987-0.322-20.756985-7.506994a159.232879 159.232879 0 0 0-18.460985-26.10298 33.287975 33.287975 0 0 0-25.829981-11.145992h-27.297979c-10.247992-0.023-17.100987-0.503-20.632984-11.202991-2.966998-8.988993 1.225999-15.597988 6.774995-21.677984l0.485999-0.527a145.979889 145.979889 0 0 1 3.009998-3.123997l0.765999-0.774c7.366994-3.752997 14.791989-11.259991 22.159983-14.955988a34.114974 34.114974 0 0 0 11.093992-26.10298v-27.23598c0.012-10.573992 0.376-17.645987 11.036992-21.215983zM527.917083 617.20001c92.27993-67.161949 177.106865-97.017926 302.582769-44.755966v-0.028c14.734989 3.696997 22.159983 22.349983 11.206992 41.029969a25.82298 25.82298 0 0 1-14.956989 16.206987 25.83898 25.83898 0 0 1-22.022983-1.249999c-103.372921-44.811966-166.096873-22.405983-247.281812 37.305972-3.475997 3.474997-6.976995 3.683997-13.456989 3.695997h-1.277999a31.778976 31.778976 0 0 1-22.159984-11.201991c-7.366994-14.899989-7.366994-33.609974 7.367995-41.002969z m157.84888-323.497754a26.63298 26.63298 0 0 1 29.526977-7.449994c13.74999 3.102998 23.152982 15.804988 22.101983 29.855977a26.55398 26.55398 0 0 1-11.093991 22.349983l-140.209893 141.744892c-25.82998 29.799977-55.384958 59.655955-84.912936 89.511932a30.757977 30.757977 0 0 1-22.101983 7.335994 30.012977 30.012977 0 0 1-23.405982-13.939989 29.987977 29.987977 0 0 1-2.479998-27.119979l0.114 0.114c0-3.752997 3.697997-7.449994 7.366994-11.145992 106.985919-108.135918 118.07991-123.205906 225.094829-231.256824zM420.704165 180.818342a25.89598 25.89598 0 0 1 21.994983-1.239999 25.87998 25.87998 0 0 1 14.984988 16.139988c51.629961 126.731903 22.102983 212.603838-44.289966 305.868767a26.20198 26.20198 0 0 1-22.159983 11.145991 22.109983 22.109983 0 0 1-14.734989-3.695997c-13.08399-9.465993-16.337988-27.577979-7.367994-41.002969 59.082955-82.146937 77.544941-145.498889 36.979972-249.909809a27.343979 27.343979 0 0 1-0.753-21.880983 27.359979 27.359979 0 0 1 15.544988-15.424989zM793.519881 408.294169a19.463985 19.463985 0 0 1 17.615986-1.939999 19.451985 19.451985 0 0 1 11.881991 13.14299c7.367994 11.145992 3.697997 22.405983-11.093991 29.799978-33.195975 14.955989-62.722952 29.854977-95.919927 41.057968a20.231985 20.231985 0 0 1-20.119985-0.854999 20.214985 20.214985 0 0 1-9.406993-17.797986 25.220981 25.220981 0 0 1 14.791989-22.405983 696.10847 696.10847 0 0 1 92.27993-41.001969z m62.808952-14.927989c1.259999-13.14799 12.63099-22.986982 25.82898-22.349983h0.028c11.037992 0 22.102983 11.202991 18.404986 18.652986a20.949984 20.949984 0 0 1-4.316997 18.787986 20.969984 20.969984 0 0 1-17.842986 7.314994 21.367984 21.367984 0 0 1-15.976988-6.346995 21.349984 21.349984 0 0 1-6.124995-16.059988z m-571.995565-96.989926c10.122992-1.280999 19.617985 5.163996 22.159984 15.041989 7.366994 22.349983 14.791989 41.001969 22.102983 63.407951 4.089997 13.28999-2.179998 27.567979-14.735989 33.552975-11.064992 7.449994-22.101983 0-29.526978-14.956989-7.366994-22.348983-14.734989-41.001969-22.101983-63.407951-2.879998-15.329988 6.884995-30.189977 22.101983-33.637975z m295.214776-85.871934c5.381996-10.894992 18.267986-15.783988 29.526977-11.202992 10.329992 6.049995 14.967989 18.532986 11.093992 29.855977-11.093992 33.551974-25.82998 67.104949-40.620969 100.657924a22.133983 22.133983 0 0 1-22.102984 11.372991v-0.17a20.340985 20.340985 0 0 1-17.757986-9.620992 20.322985 20.322985 0 0 1-0.704-20.177985c9.930992-30.162977 22.839983-60.279954 36.033973-90.390931l2.263998-5.161996 2.266999-5.161996z m236.21682-89.340932c11.093992 0 14.791989 3.695997 18.460986 14.899988 3.697997 7.449994 3.697997 18.652986 7.367994 26.10198 0 11.203991 7.366994 14.956989 18.460986 18.652986a67.437949 67.437949 0 0 0 25.82998 7.449995l0.566 0.288999 0.565999 0.29c6.976995 3.572997 13.65999 7.445994 13.65999 18.073986a37.308972 37.308972 0 0 1-14.792989 18.652986 244.443814 244.443814 0 0 1-29.497977 11.202992 23.661982 23.661982 0 0 0-18.461986 18.652985 87.917933 87.917933 0 0 1-7.423995 29.799978 24.404981 24.404981 0 0 1-18.461986 14.955988c-9.955992 0-13.909989-5.999995-17.267986-12.65599l-0.287-0.573c-0.285-0.573-0.567-1.149999-0.85-1.726998-1.694999-5.033996-2.624998-9.325993-3.472997-13.54499l-0.539999-2.709998c-0.844999-4.219997-1.753999-8.509994-3.410998-13.54499a23.860982 23.860982 0 0 0-18.461986-18.709985c-7.366994-3.695997-18.460986-3.695997-25.82898-7.392995h0.029c-11.036992-3.752997-18.461986-7.505994-18.461986-22.405983 0-11.202991 7.424994-14.955989 18.461986-18.652985 7.366994-3.752997 14.791989-3.752997 22.159983-7.449995 11.092992 0 18.459986-7.449994 25.82798-18.652986a250.596809 250.596809 0 0 1 7.367995-26.10198c0.191-0.385 0.382-0.769999 0.573999-1.152999l0.288-0.573999 0.145-0.286 0.291-0.57c3.367997-6.531995 7.349994-12.316991 17.163987-12.31699z m-564.68457 93.179929c11.064992 0 22.159983 14.955989 22.159983 26.10198-0.721999 11.944991-10.164992 21.517984-22.102983 22.406983h-0.057c-14.734989 0-22.159983-11.203991-25.829981-26.10298 2.421998-12.52299 13.08599-21.773983 25.829981-22.405983z m383.362708-96.968926l0.459999 0.007c11.940991 0.858999 21.407984 10.406992 22.159984 22.349983a25.584981 25.584981 0 0 1-7.338995 18.680985 25.065981 25.065981 0 0 1-18.460986 7.477995h-0.029a21.424984 21.424984 0 0 1-15.995988-6.343996 21.405984 21.405984 0 0 1-6.162995-16.061987 25.584981 25.584981 0 0 1 7.366994-18.652986 25.065981 25.065981 0 0 1 18.461986-7.449994zM404.613177 0.845479a16.447987 16.447987 0 0 1 12.61999 0.922c10.661992 3.569997 11.024992 10.642992 11.037992 21.216983v1.132c0 7.449994-3.669997 18.709986-3.669997 26.10298-3.095998 9.379993 1.524999 16.087988 7.467994 22.428983l0.498 0.527999 0.250999 0.263 0.506 0.525c0.423 0.438 0.849999 0.874999 1.279999 1.309999l0.517 0.523999 0.517999 0.524c3.573997 3.613997 7.135995 6.357995 10.689992 9.057993l1.639999 1.244999c3.279998 2.496998 6.554995 5.063996 9.829992 8.349994a17.794986 17.794986 0 0 1 3.696997 22.405983 20.282985 20.282985 0 0 1-18.460985 11.202991c-11.093992 0-22.159983-3.695997-33.253975-3.695997-7.367994-3.752997-14.734989 0-22.102983 7.392994l-22.215983 22.519983c-7.367994 7.449994-14.791989 11.145992-22.102984 7.449994-10.715992-3.625997-11.080992-10.752992-11.092991-21.279983v-1.127c0-11.145992 3.696997-18.595986 3.696997-29.798977a34.114974 34.114974 0 0 0-11.093991-26.10298l0.084999-0.113c-7.366994-7.506994-14.791989-11.203991-22.159983-18.652986-7.366994-7.449994-11.035992-14.956989-7.366994-22.406983a22.332983 22.332983 0 0 1 22.159983-11.202991 48.829963 48.829963 0 0 1 29.498978 7.506994c11.257991 4.594996 24.154982-0.298 29.526977-11.202991 7.366994-3.753997 11.093992-11.202991 18.460986-18.709986a16.439987 16.439987 0 0 1 9.537993-8.314994z" p-id="1681" fill="#d4237a"></path></svg>
-                         One paper was accepted by <a class="highlight" href="https://conf.researchr.org/home/ase-2025" target="_blank">ASE'25</a>. Congrats to Xinyue!</div>
-                </li>
-                <li class="news-item">
-                    <div class="news-title"><span class="time">2025/06 </span> 🥳 I passed my QE, now I am a Ph.D. candidate ഒ ָ࣪ ˖</div>
-                </li>
-                <li class="news-item">
-                    <div class="news-title"><span class="time">2024/05 </span> 😊 I joint <a class="highlight" href="https://research.nus.edu.sg/ubicomplab/" target="_blank">NUS Ubicomp lab</a>! ᰔ</div>
-                </li>
-                <li class="news-item">
-                    <div class="news-title"><span class="time">2024/01 </span> Joined NUS as a Ph.D. student</div>
-                </li>
-            </ul>
-            <h2 style="margin-top: 20px;">Selected Publications</h2>
-            <!-- <div style="margin-bottom: 10px; color:#8b5cf6;">
-                <sup>*</sup> co-first author, <sup>†</sup> corresponding author
-            </div> -->
-            <ul class="publications-list">
-                <li class="publication-item">
-                    <div class="publication-title">Comparables XAI: Faithful Example-based AI Explanations with Counterfactual Trace Adjustments. <span class="publication-venue">CHI'26</span></div>
-                    <div class="publication-authors">
-                        <span style="font-size: 0.9rem;"><span class="highlight_2">Yifan Zhang</span>, Tianle Ren, Fei Wang and Brian Y. Lim.</span>
-                    </div>
-                    <div class="publication-links">
-                        <a href="https://www.arxiv.org/pdf/2602.13784" target="_blank">
-                            <img src="https://img.shields.io/badge/CHI'26-Paper-green?style=social&logo=Files" alt="Paper">
-                        </a>
-                    </div>
-                </li>
-                <li class="publication-item">
-                    <div class="publication-title">Transferable XAI: Relating Understanding Across Domains with Explanation
-                        Transfer. <span class="publication-venue">IUI'26</span></div>
-                    <div class="publication-authors">
-                        <span style="font-size: 0.9rem;">Fei Wang, <span class="highlight_2">Yifan Zhang</span> and Brian Y. Lim.</span>
-                    </div>
-                    <div class="publication-links">
-                        <a href="https://www.arxiv.org/pdf/2602.13675" target="_blank">
-                            <img src="https://img.shields.io/badge/IUI'26-Paper-green?style=social&logo=Files" alt="Paper">
-                        </a>
-                    </div>
-                </li>
-               
-                <li class="publication-item">
-                    <div class="publication-title">PAT-Agent: Autoformalization for Model Checking. <span class="publication-venue">ASE'25</span></div>
-                    <div class="publication-authors">
-                        <span style="font-size: 0.9rem;">Xinyue Zuo, <span class="highlight_2">Yifan Zhang</span>, Hongshu Wang, Yufan Cai, Zhe Hou, Jun Sun, Jing Sun and Jin Song Dong.</span>
-                    </div>
-                    <div class="publication-links">
-                        <a href="https://arxiv.org/pdf/2509.23675" target="_blank">
-                            <img src="https://img.shields.io/badge/ASE'25-Paper-green?style=social&logo=Files" alt="Paper">
-                        </a>
-                    </div>
-                </li>
-                
-                <!-- <li class="publication-item">
-                    <div class="publication-title">DeepDebugger: An Interactive Time-Travelling Debugging Approach for Deep Classifiers.</div>
-                    <div class="publication-venue">FSE'23</div>
-                    <div class="publication-authors">
-                        <span style="font-size: 0.9rem;">Xianglin Yang, Yun Lin, <span class="highlight">Yifan Zhang</span>, Linpeng Huang, Jin Song Dong and Hong Mei.</span>
-                    </div>
-                    <div class="publication-links">
-                        <a href="">
-                            <img src="https://img.shields.io/badge/FSE'23-Paper-green?style=social&logo=Files" alt="Paper">
-                        </a>
-                        <a href="https://www.youtube.com/watch?v=JvrMMzK3UuM&t=74s" target="_blank">
-                            <img src="https://img.shields.io/badge/YouTube-Tool-red?style=social&logo=youtube" alt="YouTube">
-                        </a>
-                    </div>
-                </li> -->
-                
-                <!-- <li class="publication-item">
-                    <div class="publication-title">Knowledge Expansion and Counterfactual Interaction for Reference-Based Phishing Detection.</div>
-                    <div class="publication-venue">USENIX'23</div>
-                    <div class="publication-authors">
-                        <span style="font-size: 0.9rem;">Ruofan Liu, Yun Lin, <span class="highlight">Yifan Zhang</span>, Penn Han Lee, and Jin Song Dong.</span>
-                    </div>
-                    <div class="publication-links">
-                        <a href="https://www.usenix.org/system/files/usenixsecurity23-liu-ruofan.pdf" target="_blank">
-                            <img src="https://img.shields.io/badge/USENIX'23-Paper-green?style=social&logo=Files" alt="Paper">
-                        </a>
-                    </div>
-                </li> -->
-            </ul>
-            <!-- <h2 style="margin-top: 20px;">Service</h2>
-            <ul>
-
-            </ul> -->
-            <h2 style="margin-top: 20px;">Teaching</h2>
-            <ul class="teaching-list">
-                <li class="teaching-item">
-                    <div class="course-name">CS3244 Machine Learning</div>
-                    <div class="course-details">Teaching Assistant @ National University of Singapore | Sem 1 AY2024/2025, Sem 1 AY2025/2026</div>
-                </li>
-                <li class="teaching-item">
-                    <div class="course-name">CS3213 Foundations of Software Engineering</div>
-                    <div class="course-details">Teaching Assistant @ National University of Singapore | Sem 2 AY2025/2026</div>
-                </li>
-            </ul>
-         </section>
-        <!-- <section class="section">
-            <h2>Selected Publications 📝</h2> -->
-            <!-- <div style="margin-bottom: 10px; color:#8b5cf6;">
-                <sup>*</sup> co-first author, <sup>†</sup> corresponding author
-            </div> -->
-            <!-- <ul class="publications-list">
-               
-                <li class="publication-item">
-                    <div class="publication-title">PAT-Agent: Autoformalization for Model Checking. <span class="publication-venue">ASE'25</span></div>
-                    <div class="publication-authors">
-                        <span style="font-size: 0.9rem;">Xinyue Zuo, <span class="highlight">Yifan Zhang</span>, Hongshu Wang, Yufan Cai, Zhe Hou, Jun Sun, Jing Sun and Jin Song Dong.</span>
-                    </div>
-                    <div class="publication-links">
-                        <a href="https://arxiv.org/pdf/2509.23675" target="_blank">
-                            <img src="https://img.shields.io/badge/ASE'25-Paper-green?style=social&logo=Files" alt="Paper">
-                        </a>
-                    </div>
-                </li> -->
-                
-                <!-- <li class="publication-item">
-                    <div class="publication-title">DeepDebugger: An Interactive Time-Travelling Debugging Approach for Deep Classifiers.</div>
-                    <div class="publication-venue">FSE'23</div>
-                    <div class="publication-authors">
-                        <span style="font-size: 0.9rem;">Xianglin Yang, Yun Lin, <span class="highlight">Yifan Zhang</span>, Linpeng Huang, Jin Song Dong and Hong Mei.</span>
-                    </div>
-                    <div class="publication-links">
-                        <a href="">
-                            <img src="https://img.shields.io/badge/FSE'23-Paper-green?style=social&logo=Files" alt="Paper">
-                        </a>
-                        <a href="https://www.youtube.com/watch?v=JvrMMzK3UuM&t=74s" target="_blank">
-                            <img src="https://img.shields.io/badge/YouTube-Tool-red?style=social&logo=youtube" alt="YouTube">
-                        </a>
-                    </div>
-                </li> -->
-                
-                <!-- <li class="publication-item">
-                    <div class="publication-title">Knowledge Expansion and Counterfactual Interaction for Reference-Based Phishing Detection.</div>
-                    <div class="publication-venue">USENIX'23</div>
-                    <div class="publication-authors">
-                        <span style="font-size: 0.9rem;">Ruofan Liu, Yun Lin, <span class="highlight">Yifan Zhang</span>, Penn Han Lee, and Jin Song Dong.</span>
-                    </div>
-                    <div class="publication-links">
-                        <a href="https://www.usenix.org/system/files/usenixsecurity23-liu-ruofan.pdf" target="_blank">
-                            <img src="https://img.shields.io/badge/USENIX'23-Paper-green?style=social&logo=Files" alt="Paper">
-                        </a>
-                    </div>
-                </li> -->
-            <!-- </ul>
-        </section> -->
-        
-        <!-- Teaching Section -->
-        <!-- <section class="section">
-            <h2>Teaching 🎓</h2>
-            <ul class="teaching-list">
-                <li class="teaching-item">
-                    <div class="course-name">CS3244 Machine Learning</div>
-                    <div class="course-details">Teaching Assistant @ National University of Singapore | Sem 1 AY2024/2025, Sem 1 AY2025/2026</div>
-                </li>
-                <li class="teaching-item">
-                    <div class="course-name">CS3213 Foundations of Software Engineering</div>
-                    <div class="course-details">Teaching Assistant @ National University of Singapore | Sem 2 AY2025/2026</div>
-                </li>
-            </ul>
-        </section> -->
-        
-        <!-- Footer -->
-        <footer class="footer">
-            Last Updated: <span style="font-family: monospace;">2026-12</span>
-        </footer>
+  <svg class="icon-sprite" aria-hidden="true">
+    <symbol id="icon-sparkles" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m12 3-1.1 3.1a7 7 0 0 1-4.3 4.3L3.5 11.5l3.1 1.1a7 7 0 0 1 4.3 4.3L12 20l1.1-3.1a7 7 0 0 1 4.3-4.3l3.1-1.1-3.1-1.1a7 7 0 0 1-4.3-4.3L12 3Z"/>
+      <path d="m5 3 .4 1.1A2.5 2.5 0 0 0 6.9 5.6L8 6l-1.1.4a2.5 2.5 0 0 0-1.5 1.5L5 9l-.4-1.1a2.5 2.5 0 0 0-1.5-1.5L2 6l1.1-.4a2.5 2.5 0 0 0 1.5-1.5L5 3Z"/>
+    </symbol>
+    <symbol id="icon-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H11v16H6.5A2.5 2.5 0 0 0 4 21.5v-16Z"/>
+      <path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H13v16h4.5a2.5 2.5 0 0 1 2.5 2.5v-16Z"/>
+    </symbol>
+    <symbol id="icon-paper" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/>
+      <path d="M14 2v6h6M8 13l2 2 4-4"/>
+    </symbol>
+    <symbol id="icon-plane" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M22 2 9.5 14.5M22 2l-7 20-4-8-8-4 19-8Z"/>
+    </symbol>
+    <symbol id="icon-badge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3 9.8 5.2 6.7 5 6.5 8.1 4.3 10.3 6.5 12.5 6.7 15.6 9.8 15.4 12 17.6l2.2-2.2 3.1.2.2-3.1 2.2-2.2-2.2-2.2-.2-3.1-3.1.2L12 3Z"/>
+      <path d="m9.5 10.3 1.6 1.6 3.4-3.4M9 16l-1 5 4-2 4 2-1-5"/>
+    </symbol>
+    <symbol id="icon-award" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="8" r="5"/><path d="m8.5 12-1 9 4.5-2.5 4.5 2.5-1-9"/>
+    </symbol>
+    <symbol id="icon-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>
+    </symbol>
+    <symbol id="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M7 17 17 7M7 7h10v10"/>
+    </symbol>
+  </svg>
+  <nav class="site-nav" aria-label="Primary navigation">
+    <div class="nav-inner">
+      <a class="brand" href="#about" aria-label="Yifan Zhang — back to top">
+        <span class="brand-mark">YZ</span>
+        <span class="brand-name">Researcher · Designer</span>
+      </a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#updates">News</a>
+        <a href="#work">Publications</a>
+        <a href="#teaching">Teaching</a>
+      </div>
     </div>
-    
-    <script>
-        // 正常配置
-        var normalConfig = {
-            "particles": {
-                "number": {
-                    "value": 80,
-                    "density": {
-                        "enable": true,
-                        "value_area": 800
-                    }
-                },
-                "color": {
-                    "value": "#ffffff"
-                },
-                "shape": {
-                    "type": "circle",
-                    "stroke": {
-                        "width": 0,
-                        "color": "#000000"
-                    }
-                },
-                "opacity": {
-                    "value": 0.3,
-                    "random": false
-                },
-                "size": {
-                    "value": 3,
-                    "random": true
-                },
-                "line_linked": {
-                    "enable": false
-                },
-                "move": {
-                    "enable": true,
-                    "speed": 1,
-                    "direction": "bottom",
-                    "random": false,
-                    "straight": false,
-                    "out_mode": "out",
-                    "bounce": false
-                }
-            },
-            "interactivity": {
-                "events": {
-                    "onhover": {
-                        "enable": false
-                    },
-                    "onclick": {
-                        "enable": true,
-                        "mode": "push"
-                    },
-                    "resize": true
-                },
-                "modes": {
-                    "repulse": {
-                        "distance": 100,
-                        "duration": 0.4
-                    },
-                    "push": {
-                        "particles_nb": 4
-                    }
-                }
-            },
-            "retina_detect": true
-        };
+  </nav>
+
+  <main class="container">
+    <header class="hero" id="about">
+      <aside class="portrait-column" aria-label="Profile and contact links">
+        <div class="profile-image-wrapper">
+          <img src="imgs/ava.jpg" alt="Portrait of Yifan Zhang" class="profile-image">
+        </div>
+        <div class="social-links">
+          <a href="https://github.com/Yvonnefanf" target="_blank" rel="noreferrer" aria-label="GitHub profile">
+            <img src="imgs/github.png" alt="">
+          </a>
+          <a href="https://scholar.google.com/citations?user=pQ1qtUYAAAAJ" target="_blank" rel="noreferrer" aria-label="Google Scholar profile">
+            <img src="imgs/google-scholar.png" alt="">
+          </a>
+          <a href="https://www.linkedin.com/in/yifan-zhang-163409226/" target="_blank" rel="noreferrer" aria-label="LinkedIn profile">
+            <img src="imgs/linkedin.png" alt="">
+          </a>
+          <a href="mailto:yifan.zhang_@u.nus.edu" aria-label="Email Yifan Zhang">
+            <img src="imgs/email.png" alt="">
+          </a>
+        </div>
+      </aside>
+
+      <div class="hero-content">
+        <!-- <p class="eyebrow">Hello, I’m EVE</p> -->
+        <!-- <h1>Yifan <span>Zhang</span></h1> -->
+        <!-- <p class="hero-note">One must still have chaos in one, to give birth to a dancing star. </p> -->
+
+        <div class="profile-copy">
+          <p>
+            I am <span class="highlight_2">Yifan ZHANG</span>! I am currently a <span class="highlight_2">PhD student</span> at SoC, National University of Singapore <img src="imgs/NUS.jpg" class="inline-logo" alt="NUS logo">, working in the <a href="https://research.nus.edu.sg/ubicomplab/" target="_blank" rel="noreferrer">UbiComp Lab</a> under the supervision of <a href="https://www.brianlim.net/" target="_blank" rel="noreferrer">Prof. Brian Y. Lim.</a>
+            I completed my Master’s degree and Bachelor’s degree in Computer Science and Visual Communication Design at Donghua University <img src="imgs/Donghua_University_logo.png" class="inline-logo" alt="Donghua University logo">.
+          </p>
+          <p>
+            My research interests include <span class="highlight_2">Explainable Artificial Intelligence (XAI)</span> and <span class="highlight_2">Human-Computer Interaction (HCI)</span>. 
+            My overarching goal is to empower people to think more analytically and make well-informed, thoughtful decisions through interactions with AI.
+            More recently, my research has expanded to Human–Agent Interaction, exploring novel interaction paradigms that enable people to effectively delegate, oversee, and guide autonomous AI agents while preserving human agency and aligning AI behavior with human goals, preferences, and values.
+          </p>
+        </div>
+
+      </div>
+    </header>
+
+    <section class="section reveal" id="updates">
+      <div class="section-heading">
+        <h2>News</h2>
+      </div>
+      <ul class="news-list">
         
-        // 下雪效果配置
-        var snowConfig = {
-            "particles": {
-                "number": {
-                    "value": 250,
-                    "density": {
-                        "enable": true,
-                        "value_area": 300
-                    }
-                },
-                "color": {
-                    "value": "#ffffff"
-                },
-                "shape": {
-                    "type": "circle",
-                    "stroke": {
-                        "width": 0,
-                        "color": "#000000"
-                    }
-                },
-                "opacity": {
-                    "value": 0.6,
-                    "random": true
-                },
-                "size": {
-                    "value": 5,
-                    "random": true
-                },
-                "line_linked": {
-                    "enable": false
-                },
-                "move": {
-                    "enable": true,
-                    "speed": 4,
-                    "direction": "bottom",
-                    "random": true,
-                    "straight": false,
-                    "out_mode": "out",
-                    "bounce": false
-                }
-            },
-            "interactivity": {
-                "events": {
-                    "onhover": {
-                        "enable": false
-                    },
-                    "onclick": {
-                        "enable": true,
-                        "mode": "push"
-                    },
-                    "resize": true
-                },
-                "modes": {
-                    "repulse": {
-                        "distance": 100,
-                        "duration": 0.4
-                    },
-                    "push": {
-                        "particles_nb": 4
-                    }
-                }
-            },
-            "retina_detect": true
-        };
-        
-        // 初始化particles
-        var pJSDom = particlesJS("particles-js", normalConfig);
-        
-        // 获取particles实例 - 兼容不同的API格式
-        var pJS = null;
-        if (pJSDom) {
-            if (Array.isArray(pJSDom) && pJSDom[0] && pJSDom[0].pJS) {
-                pJS = pJSDom[0].pJS;
-            } else if (pJSDom.pJS) {
-                pJS = pJSDom.pJS;
-            }
-        }
-        
-        // 监听头像hover事件
-        var profileImageWrapper = document.querySelector('.profile-image-wrapper');
-        if (profileImageWrapper && pJS) {
-            profileImageWrapper.addEventListener('mouseenter', function() {
-                // 切换到下雪效果
-                try {
-                    pJS.particles.number.value = 250;
-                    pJS.particles.number.density.value_area = 300;
-                    pJS.particles.opacity.value = 0.6;
-                    pJS.particles.opacity.random = true;
-                    pJS.particles.size.value = 5;
-                    pJS.particles.move.speed = 4;
-                    pJS.particles.move.random = true;
-                    if (pJS.fn && pJS.fn.particlesRefresh) {
-                        pJS.fn.particlesRefresh();
-                    }
-                } catch(e) {
-                    console.log('Error updating particles:', e);
-                }
-            });
-            
-            profileImageWrapper.addEventListener('mouseleave', function() {
-                // 恢复原样
-                try {
-                    pJS.particles.number.value = 80;
-                    pJS.particles.number.density.value_area = 800;
-                    pJS.particles.opacity.value = 0.3;
-                    pJS.particles.opacity.random = false;
-                    pJS.particles.size.value = 3;
-                    pJS.particles.move.speed = 1;
-                    pJS.particles.move.random = false;
-                    if (pJS.fn && pJS.fn.particlesRefresh) {
-                        pJS.fn.particlesRefresh();
-                    }
-                } catch(e) {
-                    console.log('Error updating particles:', e);
-                }
-            });
-        }
-    </script>
+        <li class="news-item" data-type="paper">
+          <time class="time" datetime="2026-12">2026/12</time><span class="news-icon" aria-hidden="true"><svg><use href="#icon-paper"></use></svg></span>
+          <div class="news-title">One paper was accepted by <a href="https://chi2026.acm.org/" target="_blank" rel="noreferrer">CHI'27</a>!</div>
+        </li>
+
+        <li class="news-item" data-type="paper">
+          <time class="time" datetime="2026-12">2026/12</time><span class="news-icon" aria-hidden="true"><svg><use href="#icon-paper"></use></svg></span>
+          <div class="news-title">One paper was accepted by <a href="https://conf.researchr.org/track/icse-2027/icse-2027-software-engineering-education-and-training--seet-" target="_blank" rel="noreferrer">ICSE'27 SEET</a>. It was a pleasure collaborating with <a href="https://www.manuelrigger.at/" target="_blank" rel="noreferrer">Manuel</a>!</div>
+        </li>
+
+        <li class="news-item" data-type="service">
+          <time class="time" datetime="2026-09">2026/09</time><span class="news-icon" aria-hidden="true"><svg><use href="#icon-badge"></use></svg></span>
+          <div class="news-title">Invited to serve as Area Chair at <a href="https://iab-agents.github.io/" target="_blank" rel="noreferrer">NeurIPS'26 IAB Workshop.</a></div>
+        </li>
+        <li class="news-item" data-type="travel">
+          <time class="time" datetime="2026-07">2026/07</time><span class="news-icon" aria-hidden="true"><svg><use href="#icon-plane"></use></svg></span>
+          <div class="news-title">I attended the <a href="https://programs.sigchi.org/iui/2026/program" target="_blank" rel="noreferrer">IUI'26</a> in Limassol, Cyprus. 🇨🇾</div>
+        </li>
+        <li class="news-item" data-type="travel">
+          <time class="time" datetime="2026-04">2026/04</time><span class="news-icon" aria-hidden="true"><svg><use href="#icon-plane"></use></svg></span>
+          <div class="news-title">I attended the <a href="https://programs.sigchi.org/chi/2026/program" target="_blank" rel="noreferrer">CHI'26</a> in Barcelona, Spain. 🇪🇸</div>
+        </li>
+        <li class="news-item" data-type="paper">
+          <time class="time" datetime="2026-02">2026/02</time><span class="news-icon" aria-hidden="true"><svg><use href="#icon-paper"></use></svg></span>
+          <div class="news-title">Two papers were accepted by <a href="https://chi2026.acm.org/" target="_blank" rel="noreferrer">CHI'26</a>. Congrats to <a href="https://philrainv.github.io/" target="_blank" rel="noreferrer">Yuang</a>!</div>
+        </li>
+        <li class="news-item" data-type="paper">
+          <time class="time" datetime="2026-01">2026/01</time><span class="news-icon" aria-hidden="true"><svg><use href="#icon-paper"></use></svg></span>
+          <div class="news-title">One paper was accepted by <a href="https://iui.acm.org/2026/" target="_blank" rel="noreferrer">IUI'26</a>. Congrats to <a href="https://legionking.github.io/" target="_blank" rel="noreferrer">Fei</a>!</div>
+        </li>
+        <li class="news-item" data-type="travel">
+          <time class="time" datetime="2025-11">2025/11</time><span class="news-icon" aria-hidden="true"><svg><use href="#icon-plane"></use></svg></span>
+          <div class="news-title">I attended the <a href="https://conf.researchr.org/home/ase-2025" target="_blank" rel="noreferrer">ASE'25</a> in Seoul, South Korea. 🇰🇷 </div>
+        </li>
+        <li class="news-item" data-type="paper">
+          <time class="time" datetime="2025-08">2025/08</time><span class="news-icon" aria-hidden="true"><svg><use href="#icon-paper"></use></svg></span>
+          <div class="news-title">One paper was accepted by <a href="https://conf.researchr.org/home/ase-2025" target="_blank" rel="noreferrer">ASE'25</a>. Congrats to Xinyue!</div>
+        </li>
+        <li class="news-item" data-type="milestone">
+          <time class="time" datetime="2025-06">2025/06</time><span class="news-icon" aria-hidden="true"><svg><use href="#icon-award"></use></svg></span>
+          <div class="news-title">I passed my QE, now I am a Ph.D. candidate.</div>
+        </li>
+        <li class="news-item" data-type="milestone">
+          <time class="time" datetime="2024-05">2024/05</time><span class="news-icon" aria-hidden="true"><svg><use href="#icon-pin"></use></svg></span>
+          <div class="news-title">I joint <a href="https://research.nus.edu.sg/ubicomplab/" target="_blank" rel="noreferrer">NUS Ubicomp lab</a>!</div>
+        </li>
+        <li class="news-item" data-type="milestone">
+          <time class="time" datetime="2024-01">2024/01</time><span class="news-icon" aria-hidden="true"><svg><use href="#icon-pin"></use></svg></span>
+          <div class="news-title">Joined NUS as a Ph.D. student</div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="section reveal" id="work">
+      <div class="section-heading">
+        <h2>Selected Publications</h2>
+      </div>
+      * co-first author
+     
+
+         <!-- <li class="publication-item">
+          <div class="publication-title">Guidelines for Designing and Evaluating LLM-Assisted Qualitative Analysis. <span class="publication-venue">CHI'27</span></div>
+          <div class="publication-authors">Jie Gao, <span class="highlight_2">Yifan Zhang</span>, Jonathan Ivey, Mian Zhong, Zhuoran Lu, Anjalie Field, Chien-Ming Huang, Ziang Xiao and Mark Dredze.</div>
+          <div class="publication-links">
+            <a href="https://www.arxiv.org/pdf/2602.13784" target="_blank" rel="noreferrer" aria-label="Read Comparables XAI paper">
+              <svg aria-hidden="true"><use href="#icon-paper"></use></svg><span>Paper</span><svg aria-hidden="true"><use href="#icon-arrow"></use></svg>
+            </a>
+          </div>
+        </li> -->
+        <li class="publication-item">
+          <div class="publication-title">Back from the Future: Simulation-Grounded Foresight for Consequential Decisions with LLM Agents. <span class="publication-venue">CHI'27</span></div>
+          <div class="publication-authors">Gaole He*, <span class="highlight_2">Yifan Zhang*</span>, Tianle Ren, Ying Huang and Brian Y. Lim.</div>
+          <div class="publication-links">
+            <a href="" target="_blank" rel="noreferrer" aria-label="Read Comparables XAI paper">
+              <svg aria-hidden="true"><use href="#icon-paper"></use></svg><span>Paper</span><svg aria-hidden="true"><use href="#icon-arrow"></use></svg>
+            </a>
+          </div>
+        </li>
+
+
+        <li class="publication-item">
+          <div class="publication-title">Teaching Software Engineering through a Conservation Citizen-Science Project. <span class="publication-venue">ICSE'27</span></div>
+          <div class="publication-authors"><span class="highlight_2">Yifan Zhang*</span>, Yibo Dong*, Dipesh Kafle, Ningke Li, Yueyang Feng, Andie Ang and Manuel Rigger.</div>
+          <div class="publication-links">
+            <a href="" target="_blank" rel="noreferrer" aria-label="Read Comparables XAI paper">
+              <svg aria-hidden="true"><use href="#icon-paper"></use></svg><span>Paper</span><svg aria-hidden="true"><use href="#icon-arrow"></use></svg>
+            </a>
+          </div>
+        </li>
+
+        <li class="publication-item">
+          <div class="publication-title">Comparables XAI: Faithful Example-based AI Explanations with Counterfactual Trace Adjustments. <span class="publication-venue">CHI'26</span></div>
+          <div class="publication-authors"><span class="highlight_2">Yifan Zhang</span>, Tianle Ren, Fei Wang and Brian Y. Lim.</div>
+          <div class="publication-links">
+            <a href="https://www.arxiv.org/pdf/2602.13784" target="_blank" rel="noreferrer" aria-label="Read Comparables XAI paper">
+              <svg aria-hidden="true"><use href="#icon-paper"></use></svg><span>Paper</span><svg aria-hidden="true"><use href="#icon-arrow"></use></svg>
+            </a>
+          </div>
+        </li>
+        <li class="publication-item">
+          <div class="publication-title">Transferable XAI: Relating Understanding Across Domains with Explanation Transfer. <span class="publication-venue">IUI'26</span></div>
+          <div class="publication-authors">Fei Wang, <span class="highlight_2">Yifan Zhang</span> and Brian Y. Lim.</div>
+          <div class="publication-links">
+            <a href="https://www.arxiv.org/pdf/2602.13675" target="_blank" rel="noreferrer" aria-label="Read Transferable XAI paper">
+              <svg aria-hidden="true"><use href="#icon-paper"></use></svg><span>Paper</span><svg aria-hidden="true"><use href="#icon-arrow"></use></svg>
+            </a>
+          </div>
+        </li>
+        <li class="publication-item">
+          <div class="publication-title">PAT-Agent: Autoformalization for Model Checking. <span class="publication-venue">ASE'25</span></div>
+          <div class="publication-authors">Xinyue Zuo, <span class="highlight_2">Yifan Zhang</span>, Hongshu Wang, Yufan Cai, Zhe Hou, Jun Sun, Jing Sun and Jin Song Dong.</div>
+          <div class="publication-links">
+            <a href="https://arxiv.org/pdf/2509.23675" target="_blank" rel="noreferrer" aria-label="Read PAT-Agent paper">
+              <svg aria-hidden="true"><use href="#icon-paper"></use></svg><span>Paper</span><svg aria-hidden="true"><use href="#icon-arrow"></use></svg>
+            </a>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <div class="split-section reveal" id="teaching">
+      <section class="mini-section">
+        <h2>Teaching</h2>
+        <ul class="teaching-list">
+          <li class="teaching-item">
+            <div class="course-name">CS3244 Machine Learning</div>
+            <div class="course-details">Teaching Assistant @ National University of Singapore | Sem 1 AY2024/2025, Sem 1 AY2025/2026, Sem 1 AY2026/2027</div>
+          </li>
+          <li class="teaching-item">
+            <div class="course-name">CS3213 Foundations of Software Engineering</div>
+            <div class="course-details">Teaching Assistant @ National University of Singapore | Sem 2 AY2025/2026, Sem 2 AY2026/2027</div>
+          </li>
+        </ul>
+      </section>
+
+      <section class="mini-section" id="service">
+        <h2>Service</h2>
+        <ul class="teaching-list">
+          <li class="service-item">Area Chair: 1st IAB workshop, NeurIPS 2026</li>
+          <li class="service-item">Reviewer: CHI'2027, FSE'2024, NeurIPS'2023 </li>
+        </ul>
+      </section>
+    </div>
+
+    <footer class="footer">
+      <span>Last updated · 2027-01</span>
+      <span class="footer-signoff">made with curiosity</span>
+    </footer>
+  </main>
+
+  <script>
+    const revealItems = document.querySelectorAll('.reveal');
+
+    if ('IntersectionObserver' in window) {
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+
+      revealItems.forEach((item) => revealObserver.observe(item));
+    } else {
+      revealItems.forEach((item) => item.classList.add('is-visible'));
+    }
+  </script>
 </body>
 </html>
